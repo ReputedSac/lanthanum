@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lanthanum — Smart Subscription Hub</title>
+  <meta name="description" content="لینک سابسکریپشن هوشمند و پویای V2Ray / Sing-box / Clash با تست Gemini و سرور بدون تبلیغات یوتیوب" />
+  <meta name="theme-color" content="#07090f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #06080d;
+      --bg-elev: rgba(15, 20, 32, 0.72);
+      --bg-card: rgba(17, 22, 34, 0.78);
+      --bg-card-hover: rgba(24, 31, 48, 0.92);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #f3f6fc;
+      --text-dim: #9aa6be;
+      --text-faint: #67738a;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+      --accent-gemini: #a78bfa;
+      --accent-yt: #fb7185;
+      --amber: #fbbf24;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Vazirmatn", "Inter", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(900px 480px at 15% -10%, rgba(56, 189, 248, 0.16), transparent 60%),
+        radial-gradient(760px 420px at 88% 0%, rgba(52, 211, 153, 0.14), transparent 58%),
+        radial-gradient(640px 420px at 50% 105%, rgba(167, 139, 250, 0.10), transparent 62%),
+        var(--bg);
+      pointer-events: none;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.024) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.024) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, black 35%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Top Nav */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.03em;
+      color: #05080e;
+      background: linear-gradient(135deg, #38bdf8 0%, #34d399 100%);
+      box-shadow: 0 8px 28px rgba(56, 189, 248, 0.28);
+    }
+
+    .brand-text strong {
+      display: block;
+      font-family: "Inter", sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      color: #a7f3d0;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6); }
+      70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    .gh-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-size: 12.5px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .gh-btn:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(255,255,255,0.25);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 30px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 55%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 15.5px;
+      color: var(--text-dim);
+      line-height: 1.7;
+    }
+
+    /* Stats Grid */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      backdrop-filter: blur(18px);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .stat-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-family: "Inter", "Vazirmatn", sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-sub {
+      font-size: 11.5px;
+      color: var(--text-faint);
+      margin-top: 3px;
+    }
+
+    /* Smart Sub Panel */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      backdrop-filter: blur(24px);
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .panel-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .panel-hint {
+      font-size: 12.5px;
+      color: var(--text-dim);
+    }
+
+    .format-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: rgba(5, 8, 14, 0.65);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-dim);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover { color: var(--text); }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(52, 211, 153, 0.18));
+      color: #e0f2fe;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .sub-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(5, 8, 14, 0.8);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 8px 10px 8px 14px;
+      margin-bottom: 16px;
+    }
+
+    .sub-url {
+      flex: 1;
+      min-width: 0;
+      direction: ltr;
+      text-align: left;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      color: #dbeafe;
+      background: transparent;
+      border: none;
+      outline: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8 0%, #34d399 100%);
+      color: #041016;
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.22);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    /* Quick Import Clients */
+    .clients-label {
+      font-size: 12px;
+      color: var(--text-faint);
+      margin-bottom: 10px;
+    }
+
+    .clients-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+
+    .client-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+
+    .client-btn:hover {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.4);
+      transform: translateY(-1px);
+    }
+
+    /* Servers Section */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-filter {
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-dim);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .pill-filter.active {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: var(--text);
+    }
+
+    .server-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .server-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      backdrop-filter: blur(18px);
+      transition: all 0.18s ease;
+    }
+
+    .server-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+      transform: translateY(-1px);
+    }
+
+    .server-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .flag {
+      font-size: 26px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .server-meta {
+      min-width: 0;
+    }
+
+    .server-name {
+      font-family: "Inter", "Vazirmatn", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 6px;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .badge {
+      font-family: "Inter", "Vazirmatn", sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      direction: ltr;
+    }
+
+    .badge-proto {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.28);
+      color: #7dd3fc;
+      text-transform: uppercase;
+    }
+
+    .badge-lat-good {
+      background: rgba(52, 211, 153, 0.12);
+      border-color: rgba(52, 211, 153, 0.28);
+      color: #6ee7b7;
+    }
+
+    .badge-lat-mid {
+      background: rgba(251, 191, 36, 0.12);
+      border-color: rgba(251, 191, 36, 0.28);
+      color: #fcd34d;
+    }
+
+    .badge-lat-high {
+      background: rgba(251, 113, 133, 0.12);
+      border-color: rgba(251, 113, 133, 0.28);
+      color: #fda4af;
+    }
+
+    .badge-gemini {
+      background: rgba(167, 139, 250, 0.14);
+      border-color: rgba(167, 139, 250, 0.32);
+      color: #ddd6fe;
+    }
+
+    .badge-yt {
+      background: rgba(251, 113, 133, 0.14);
+      border-color: rgba(251, 113, 133, 0.32);
+      color: #fecdd3;
+    }
+
+    .copy-mini {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-dim);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.18s ease;
+    }
+
+    .copy-mini:hover {
+      color: var(--text);
+      border-color: rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-dim);
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+    }
+
+    /* QR Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(3, 6, 12, 0.78);
+      backdrop-filter: blur(10px);
+      display: none;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open { display: grid; }
+
+    .modal {
+      width: 100%;
+      max-width: 360px;
+      background: #0e1422;
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .qr-wrap {
+      background: #fff;
+      border-radius: 16px;
+      padding: 14px;
+      display: inline-block;
+      margin: 16px 0 12px;
+    }
+
+    .qr-wrap img {
+      display: block;
+      width: 220px;
+      height: 220px;
+    }
+
+    .modal p {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #121a2d;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #ecfdf5;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 80;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: var(--text-faint);
+      font-size: 12.5px;
+    }
+
+    footer a {
+      color: var(--text-dim);
+      text-decoration: none;
+    }
+
+    footer a:hover { color: var(--accent); }
+
+    @media (max-width: 820px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .server-list { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      .topbar { flex-wrap: wrap; }
+      .sub-box { flex-direction: column; align-items: stretch; padding: 12px; }
+      .sub-url { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" href="#">
+        <div class="logo">La</div>
+        <div class="brand-text">
+          <strong>Lanthanum</strong>
+          <span>Smart Proxy Subscription</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <div class="status-pill">
+          <span class="dot"></span>
+          <span id="statusText">در حال بارگذاری...</span>
+        </div>
+        <a class="gh-btn" href="https://github.com/ReputedSac/lanthanum" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .3.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>یک لینک هوشمند، همه‌ی کلاینت‌ها</h1>
+      <p>
+        به‌صورت خودکار هر ساعت از ده‌ها کانال تلگرام و ریپوی معتبر جمع‌آوری، با <strong>Sing-box</strong> تست زنده، و حداکثر <strong>۱۰ سرور برتر</strong> (با تست دقیق <strong>Gemini</strong> و رزرو سرور <strong>بدون تبلیغ یوتیوب</strong>) انتخاب می‌شود.
+      </p>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card">
+        <div class="stat-label">سرورهای فعال</div>
+        <div class="stat-value" id="statTotal">—</div>
+        <div class="stat-sub">سقف سبک برای کلاینت</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">سازگار با Gemini</div>
+        <div class="stat-value" style="color: var(--accent-gemini)" id="statGemini">—</div>
+        <div class="stat-sub">تست کشور + HTML</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">یوتیوب بدون تبلیغ</div>
+        <div class="stat-value" style="color: var(--accent-yt)" id="statYt">—</div>
+        <div class="stat-sub">اولویت آلبانی / مولداوی</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">نودهای بررسی‌شده</div>
+        <div class="stat-value" style="color: var(--accent-2)" id="statScanned">—</div>
+        <div class="stat-sub" id="statFetchedSub">از منابع زنده</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">لینک Subscription هوشمند</div>
+          <div class="panel-hint" id="modeHint">تشخیص خودکار کلاینت در Worker فعال است — یا فرمت دلخواه را انتخاب کن.</div>
+        </div>
+        <div class="format-tabs" role="tablist">
+          <button class="tab-btn active" data-format="smart">هوشمند (خودکار)</button>
+          <button class="tab-btn" data-format="base64">Base64</button>
+          <button class="tab-btn" data-format="gemini">Gemini</button>
+          <button class="tab-btn" data-format="singbox">Sing-box</button>
+          <button class="tab-btn" data-format="clash">Clash</button>
+        </div>
+      </div>
+
+      <div class="sub-box">
+        <input id="subUrlInput" class="sub-url" type="text" readonly value="https://raw.githubusercontent.com/ReputedSac/lanthanum/main/sub/all_base64.txt" />
+        <button id="copyBtn" class="btn btn-primary" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          کپی لینک
+        </button>
+        <button id="qrBtn" class="btn btn-secondary" type="button">QR Code</button>
+      </div>
+
+      <div class="clients-label">افزودن با یک کلیک به کلاینت‌ها:</div>
+      <div class="clients-grid">
+        <a class="client-btn" id="impHiddify" href="#">🚀 Hiddify</a>
+        <a class="client-btn" id="impV2rayng" href="#">⚡ v2rayNG</a>
+        <a class="client-btn" id="impSingbox" href="#">📦 Sing-box</a>
+        <a class="client-btn" id="impClash" href="#">🐱 Clash / Mihomo</a>
+        <a class="client-btn" id="impShadowrocket" href="#">🕶️ Shadowrocket</a>
+        <a class="client-btn" id="impStreisand" href="#">🛡️ Streisand</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div class="panel-title">لیست زنده‌ی سرورها</div>
+        <div class="filter-pills">
+          <button class="pill-filter active" data-filter="all">همه</button>
+          <button class="pill-filter" data-filter="gemini">✨ فقط Gemini</button>
+          <button class="pill-filter" data-filter="yt">🚫 YT-AdFree</button>
+        </div>
+      </div>
+      <div id="serverList" class="server-list">
+        <div class="empty-state">در حال دریافت لیست سرورها...</div>
+      </div>
+    </section>
+
+    <footer>
+      ساخته‌شده با ❤️ برای <a href="https://github.com/ReputedSac/lanthanum" target="_blank" rel="noopener">ReputedSac/lanthanum</a> • آپدیت خودکار ساعتی با GitHub Actions
+    </footer>
+  </div>
+
+  <!-- QR Modal -->
+  <div id="qrModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="panel-title">اسکن با دوربین یا کلاینت</div>
+      <div class="qr-wrap">
+        <img id="qrImage" alt="QR Code" src="" />
+      </div>
+      <p id="qrCaption">لینک Subscription انتخاب‌شده</p>
+      <button id="closeQrBtn" class="btn btn-secondary" style="width:100%" type="button">بستن</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">کپی شد!</div>
+
+  <script>
+    const RAW_BASE = "https://raw.githubusercontent.com/ReputedSac/lanthanum/main/sub";
+    const IS_WORKER = Boolean(window.__LANTHANUM_WORKER__);
+    const WORKER_ORIGIN = window.location.origin;
+
+    const URLS = {
+      smart: IS_WORKER ? WORKER_ORIGIN + "/" : RAW_BASE + "/all_base64.txt",
+      base64: IS_WORKER ? WORKER_ORIGIN + "/?format=base64" : RAW_BASE + "/all_base64.txt",
+      gemini: IS_WORKER ? WORKER_ORIGIN + "/?format=gemini" : RAW_BASE + "/gemini_base64.txt",
+      singbox: IS_WORKER ? WORKER_ORIGIN + "/?format=singbox" : RAW_BASE + "/singbox.json",
+      clash: IS_WORKER ? WORKER_ORIGIN + "/?format=clash" : RAW_BASE + "/clash.yaml",
+    };
+
+    let currentFormat = "smart";
+    let currentFilter = "all";
+    let parsedNodes = [];
+
+    const subInput = document.getElementById("subUrlInput");
+    const toast = document.getElementById("toast");
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    async function copyText(text, msg = "لینک کپی شد!") {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(msg);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast(msg);
+      }
+    }
+
+    function updateFormatUI() {
+      const activeUrl = URLS[currentFormat];
+      subInput.value = activeUrl;
+      const enc = encodeURIComponent(activeUrl);
+      const b64 = btoa(unescape(encodeURIComponent(activeUrl)));
+      document.getElementById("impHiddify").href = `hiddify://import/${activeUrl}#Lanthanum`;
+      document.getElementById("impV2rayng").href = `v2rayng://install-config?url=${enc}`;
+      document.getElementById("impSingbox").href = `sing-box://import-remote-profile?url=${enc}#Lanthanum`;
+      document.getElementById("impClash").href = `clash://install-config?url=${enc}&name=Lanthanum`;
+      document.getElementById("impShadowrocket").href = `sub://${b64}`;
+      document.getElementById("impStreisand").href = `streisand://import/${activeUrl}`;
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFormat = btn.dataset.format;
+        updateFormatUI();
+      });
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      copyText(subInput.value, "لینک Subscription کپی شد!");
+    });
+
+    const qrModal = document.getElementById("qrModal");
+    document.getElementById("qrBtn").addEventListener("click", () => {
+      const url = subInput.value;
+      document.getElementById("qrImage").src =
+        `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=${encodeURIComponent(url)}`;
+      document.getElementById("qrCaption").textContent = currentFormat.toUpperCase() + " • Lanthanum";
+      qrModal.classList.add("open");
+    });
+    document.getElementById("closeQrBtn").addEventListener("click", () => qrModal.classList.remove("open"));
+    qrModal.addEventListener("click", (e) => { if (e.target === qrModal) qrModal.classList.remove("open"); });
+
+    function parseNodeLine(uri) {
+      const proto = (uri.split("://")[0] || "").toLowerCase();
+      let remark = "";
+      if (proto === "vmess") {
+        try {
+          const b64 = uri.slice(8).split("#")[0].replace(/-/g, "+").replace(/_/g, "/");
+          const padded = b64 + "=".repeat((4 - (b64.length % 4)) % 4);
+          const json = JSON.parse(decodeURIComponent(escape(atob(padded))));
+          remark = json.ps || "VMess Node";
+        } catch {
+          remark = "VMess Node";
+        }
+      } else {
+        const hashIdx = uri.indexOf("#");
+        remark = hashIdx >= 0 ? decodeURIComponent(uri.slice(hashIdx + 1)) : proto.toUpperCase();
+      }
+      const parts = remark.split("|").map((s) => s.trim());
+      const first = parts[0] || "🌐";
+      const flagMatch = first.match(/[\u{1F1E6}-\u{1F1FF}]{2}|🌐/u);
+      const flag = flagMatch ? flagMatch[0] : "🌐";
+      const latMatch = remark.match(/(\d+)\s*ms/i);
+      const latency = latMatch ? parseInt(latMatch[1], 10) : null;
+      return {
+        uri,
+        proto: proto === "hy2" ? "hysteria2" : proto,
+        remark,
+        flag,
+        title: parts.slice(0, 2).join(" • ") || remark,
+        latency,
+        gemini: /gemini/i.test(remark),
+        yt: /yt-adfree/i.test(remark),
+        reality: /reality/i.test(remark),
+      };
+    }
+
+    function renderServers() {
+      const container = document.getElementById("serverList");
+      const filtered = parsedNodes.filter((n) => {
+        if (currentFilter === "gemini") return n.gemini;
+        if (currentFilter === "yt") return n.yt;
+        return true;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty-state">سروری با این فیلتر در آخرین آپدیت پیدا نشد.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((n, i) => {
+        const latClass = n.latency == null ? "badge-proto" : n.latency < 300 ? "badge-lat-good" : n.latency < 700 ? "badge-lat-mid" : "badge-lat-high";
+        return `
+          <div class="server-card">
+            <div class="server-left">
+              <div class="flag">${n.flag}</div>
+              <div class="server-meta">
+                <div class="server-name" title="${n.remark.replace(/"/g, "&quot;")}">${n.title}</div>
+                <div class="badges">
+                  <span class="badge badge-proto">${n.proto}</span>
+                  ${n.reality ? `<span class="badge badge-proto">REALITY</span>` : ""}
+                  ${n.latency != null ? `<span class="badge ${latClass}">${n.latency} ms</span>` : ""}
+                  ${n.gemini ? `<span class="badge badge-gemini">✨ Gemini</span>` : ""}
+                  ${n.yt ? `<span class="badge badge-yt">🚫 YT-AdFree</span>` : ""}
+                </div>
+              </div>
+            </div>
+            <button class="copy-mini" data-idx="${i}" title="کپی کانفیگ" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".copy-mini").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const node = filtered[Number(btn.dataset.idx)];
+          if (node) copyText(node.uri, "کانفیگ کپی شد!");
+        });
+      });
+    }
+
+    document.querySelectorAll(".pill-filter").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".pill-filter").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderServers();
+      });
+    });
+
+    async function loadData() {
+      updateFormatUI();
+      if (!IS_WORKER) {
+        document.getElementById("modeHint").textContent =
+          "نسخه‌ی GitHub Pages — برای لینک واحد خودکار (User-Agent) می‌تونی Worker آماده در پوشه‌ی worker/ رو Deploy کنی.";
+      }
+
+      try {
+        const [statsRes, allRes] = await Promise.all([
+          fetch(`${RAW_BASE}/stats.json?t=${Date.now()}`),
+          fetch(`${RAW_BASE}/all.txt?t=${Date.now()}`),
+        ]);
+
+        if (statsRes.ok) {
+          const stats = await statsRes.json();
+          document.getElementById("statTotal").textContent = stats.exported_total ?? 0;
+          document.getElementById("statGemini").textContent = stats.gemini_total ?? 0;
+          document.getElementById("statScanned").textContent = (stats.unique_parsed_nodes ?? 0).toLocaleString();
+          document.getElementById("statFetchedSub").textContent =
+            `از ${(stats.raw_uris_fetched ?? 0).toLocaleString()} لینک خام`;
+          document.getElementById("statusText").textContent = stats.updated_at || "آنلاین";
+        }
+
+        if (allRes.ok) {
+          const text = await allRes.text();
+          parsedNodes = text.split("\n").map((l) => l.trim()).filter(Boolean).map(parseNodeLine);
+          const ytCount = parsedNodes.filter((n) => n.yt).length;
+          document.getElementById("statYt").textContent = ytCount > 0 ? `${ytCount} آماده` : "۰ (در جستجو)";
+          renderServers();
+        }
+      } catch (err) {
+        document.getElementById("statusText").textContent = "خطا در دریافت آمار";
+        document.getElementById("serverList").innerHTML =
+          `<div class="empty-state">خطا در ارتباط با GitHub Raw. لطفاً چند لحظه بعد دوباره تلاش کن.</div>`;
+      }
+    }
+
+    loadData();
+  </script>
+</body>
+</html>

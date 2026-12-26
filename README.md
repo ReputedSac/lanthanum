@@ -20,6 +20,24 @@
   - `sub/clash.yaml` و `sub/clash_gemini.yaml` — خروجی آماده برای **Clash / Mihomo**
 - **بروزرسانی خودکار:** هر ۱ ساعت از طریق GitHub Actions
 
+## 🌐 داشبورد وب و لینک هوشمند (Smart Subscription)
+
+این پروژه هم یک **داشبورد مدرن و تاریک** ([`docs/index.html`](docs/index.html)) دارد و هم یک **Cloudflare Worker هوشمند** ([`worker/index.js`](worker/index.js)):
+
+- **روی GitHub Pages (بدون نیاز به هیچ سرویس اضافه):**
+  از **Settings → Pages → Branch: `main` / `/docs`** فعالش کن تا روی `https://reputedsac.github.io/lanthanum/` بالا بیاد (با لیست زنده‌ی سرورها، فیلتر Gemini/YT-AdFree، QR Code و دکمه‌ی ایمپورت یک‌کلیکی برای Hiddify، v2rayNG، Sing-box، Clash، Shadowrocket و Streisand).
+- **روی Cloudflare Workers (تک‌لینک واقعی هوشمند بر اساس `User-Agent`):**
+  - وقتی توی **مرورگر** باز میشه → همون داشبورد شیک رو نشون میده.
+  - وقتی توی **Clash / Mihomo** باز میشه → `sub/clash.yaml` برمی‌گردونه.
+  - وقتی توی **Sing-box / SFA / SFI / SFM** باز میشه → `sub/singbox.json` برمی‌گردونه.
+  - وقتی توی **v2rayNG / Hiddify / Shadowrocket / Streisand** و بقیه باز میشه → `sub/all_base64.txt` برمی‌گردونه (با هدرهای `profile-title: Lanthanum` و `profile-update-interval: 1`).
+  - همچنین با `?format=gemini`، `?format=clash`، `?format=singbox`، `?format=base64` و `?format=plain` قابل فراخوانیه.
+
+  دیپلوی سریع:
+  ```bash
+  cd worker && npx wrangler deploy
+  ```
+
 ## 📊 آمار آخرین آپدیت
 
 <!-- STATS:START -->
