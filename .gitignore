@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+.env
+
+# Binaries & temp
+bin/
+sing-box
+sing-box-*
+*.tar.gz
+*.zip
+tmp/
+.pytest_cache/
+
+# OS
+.DS_Store
+Thumbs.db

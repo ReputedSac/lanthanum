@@ -1,0 +1,251 @@
+"""Export collected proxy nodes into subscription files, Sing-box, Clash, and README stats."""
+
+from __future__ import annotations
+
+import base64
+import json
+import shutil
+from collections import defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from .clash_converter import build_clash_yaml
+from .flags import country_code_to_flag, country_name
+from .parser import SUPPORTED_PROTOCOLS, with_remark
+from .singbox_converter import build_singbox_client_config
+
+
+def _to_base64(lines: list[str]) -> str:
+    payload = "\n".join(lines).encode("utf-8")
+    return base64.b64encode(payload).decode("ascii")
+
+
+def _write_sub_pair(base_path: Path, uris: list[str]) -> None:
+    """Write both plain URI list (<name>.txt) and base64 (<name>_base64.txt)."""
+    base_path.parent.mkdir(parents=True, exist_ok=True)
+    plain = "\n".join(uris) + ("\n" if uris else "")
+    base_path.with_suffix(".txt").write_text(plain, encoding="utf-8")
+    b64_path = base_path.parent / f"{base_path.name}_base64.txt"
+    b64_path.write_text(_to_base64(uris), encoding="utf-8")
+
+
+DEFAULT_YT_ADFREE_COUNTRIES = ("AL", "MD", "MM", "KH", "RU")
+
+
+def select_top_nodes(
+    nodes: list[dict[str, Any]],
+    max_servers: int = 10,
+    youtube_adfree_countries: list[str] | tuple[str, ...] = DEFAULT_YT_ADFREE_COUNTRIES,
+) -> list[dict[str, Any]]:
+    """Select at most `max_servers` nodes, reserving 1 slot for a YouTube ad-free country."""
+    if not nodes:
+        return []
+    limit = max(1, int(max_servers))
+    adfree_priority = [c.upper() for c in youtube_adfree_countries if c]
+    priority_rank = {cc: idx for idx, cc in enumerate(adfree_priority)}
+
+    # Find best candidate for YouTube ad-free (country priority, then lowest latency)
+    adfree_candidates = [
+        (idx, node)
+        for idx, node in enumerate(nodes)
+        if (node.get("country") or "").upper() in priority_rank
+    ]
+    reserved_idx: int | None = None
+    selected: list[dict[str, Any]] = []
+
+    if adfree_candidates:
+        adfree_candidates.sort(
+            key=lambda item: (
+                priority_rank[(item[1].get("country") or "").upper()],
+                item[1].get("latency_ms", 999999),
+            )
+        )
+        reserved_idx, best_yt = adfree_candidates[0]
+        yt_copy = dict(best_yt)
+        yt_copy["youtube_adfree"] = True
+        selected.append(yt_copy)
+
+    # Fill remaining slots with fastest remaining nodes
+    remaining = [
+        node for idx, node in enumerate(nodes) if idx != reserved_idx
+    ]
+    remaining.sort(key=lambda n: n.get("latency_ms", 999999))
+    for node in remaining:
+        if len(selected) >= limit:
+            break
+        selected.append(dict(node))
+
+    selected.sort(key=lambda n: (not bool(n.get("youtube_adfree")), n.get("latency_ms", 999999)))
+    return selected
+
+
+def _build_display_name(node: dict[str, Any], prefix: str) -> str:
+    parts: list[str] = []
+    cc = node.get("country")
+    if cc:
+        parts.append(f"{country_code_to_flag(cc)} {cc}")
+    else:
+        parts.append(f"🌐 {node['protocol'].upper()}")
+
+    if node.get("latency_ms") is not None:
+        parts.append(f"{node['latency_ms']}ms")
+    if node.get("youtube_adfree"):
+        parts.append("YT-AdFree")
+    if node.get("gemini_ok"):
+        parts.append("Gemini")
+    if node.get("is_reality"):
+        parts.append("Reality")
+    if prefix:
+        parts.append(prefix)
+    return " | ".join(parts)
+
+
+def export_all(
+    nodes: list[dict[str, Any]],
+    output_dir: Path,
+    tag_prefix: str = "Collector",
+    tested: bool = True,
+    fetch_stats: dict[str, int] | None = None,
+    raw_count: int = 0,
+    dedup_count: int = 0,
+) -> dict[str, Any]:
+    """Write all subscription outputs and return summary stats."""
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    # Clean stale split directories so deleted countries don't linger
+    for sub_folder in ("protocols", "countries"):
+        target = output_dir / sub_folder
+        if target.exists():
+            shutil.rmtree(target)
+        target.mkdir(parents=True, exist_ok=True)
+
+    # Decorate nodes with clean display names and updated URIs
+    tagged_nodes: list[dict[str, Any]] = []
+    all_uris: list[str] = []
+    gemini_nodes: list[dict[str, Any]] = []
+    gemini_uris: list[str] = []
+    by_protocol: dict[str, list[str]] = defaultdict(list)
+    by_country: dict[str, list[str]] = defaultdict(list)
+
+    for node in nodes:
+        copy = dict(node)
+        display_name = _build_display_name(copy, tag_prefix)
+        copy["display_name"] = display_name
+        updated_uri = with_remark(copy, display_name)
+        copy["exported_uri"] = updated_uri
+        tagged_nodes.append(copy)
+        all_uris.append(updated_uri)
+
+        proto = copy["protocol"]
+        by_protocol[proto].append(updated_uri)
+        if copy.get("is_reality"):
+            by_protocol["reality"].append(updated_uri)
+
+        if copy.get("gemini_ok"):
+            gemini_nodes.append(copy)
+            gemini_uris.append(updated_uri)
+
+        cc = (copy.get("country") or "").upper()
+        if cc and cc != "XX":
+            by_country[cc].append(updated_uri)
+
+    # 1. All configs
+    _write_sub_pair(output_dir / "all", all_uris)
+
+    # 2. Gemini-accessible configs
+    _write_sub_pair(output_dir / "gemini", gemini_uris)
+
+    # 3. Protocol splits (+ reality)
+    protocol_counts: dict[str, int] = {}
+    for proto in (*SUPPORTED_PROTOCOLS, "reality"):
+        uris = by_protocol.get(proto, [])
+        if uris:
+            _write_sub_pair(output_dir / "protocols" / proto, uris)
+            protocol_counts[proto] = len(uris)
+
+    # 4. Country splits
+    country_counts: dict[str, int] = {}
+    for cc, uris in sorted(by_country.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+        _write_sub_pair(output_dir / "countries" / cc, uris)
+        country_counts[cc] = len(uris)
+
+    # 5. Sing-box configs
+    (output_dir / "singbox.json").write_text(
+        json.dumps(build_singbox_client_config(tagged_nodes), ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    (output_dir / "singbox_gemini.json").write_text(
+        json.dumps(build_singbox_client_config(gemini_nodes), ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+
+    # 6. Clash / Mihomo configs
+    (output_dir / "clash.yaml").write_text(build_clash_yaml(tagged_nodes), encoding="utf-8")
+    (output_dir / "clash_gemini.yaml").write_text(build_clash_yaml(gemini_nodes), encoding="utf-8")
+
+    # 7. Stats JSON
+    updated_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    stats: dict[str, Any] = {
+        "updated_at": updated_at,
+        "tested": tested,
+        "raw_uris_fetched": raw_count,
+        "unique_parsed_nodes": dedup_count,
+        "exported_total": len(tagged_nodes),
+        "gemini_total": len(gemini_nodes),
+        "protocols": protocol_counts,
+        "countries": country_counts,
+        "fetch": fetch_stats or {},
+    }
+    (output_dir / "stats.json").write_text(
+        json.dumps(stats, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    return stats
+
+
+def update_readme_stats(readme_path: Path, stats: dict[str, Any]) -> None:
+    """Update the auto-generated stats block in README.md if markers are present."""
+    if not readme_path.exists():
+        return
+    content = readme_path.read_text(encoding="utf-8")
+    start_marker = "<!-- STATS:START -->"
+    end_marker = "<!-- STATS:END -->"
+    if start_marker not in content or end_marker not in content:
+        return
+
+    lines: list[str] = [
+        start_marker,
+        f"- **آخرین آپدیت (Last Updated):** `{stats['updated_at']}`",
+        f"- **تعداد کل کانفیگ‌های سالم:** `{stats['exported_total']}`",
+        f"- **کانفیگ‌های سازگار با Gemini:** `{stats['gemini_total']}`",
+        f"- **تست اتصال (Sing-box):** `{'فعال' if stats['tested'] else 'غیرفعال'}`",
+        "",
+    ]
+
+    if stats.get("protocols"):
+        lines.append("| پروتکل | تعداد | لینک ساده | لینک Base64 |")
+        lines.append("| :--- | :---: | :--- | :--- |")
+        for proto, count in stats["protocols"].items():
+            lines.append(
+                f"| `{proto}` | {count} | [txt](sub/protocols/{proto}.txt) | [base64](sub/protocols/{proto}_base64.txt) |"
+            )
+        lines.append("")
+
+    if stats.get("countries"):
+        lines.append("| کشور | تعداد | لینک ساده | لینک Base64 |")
+        lines.append("| :--- | :---: | :--- | :--- |")
+        for cc, count in list(stats["countries"].items())[:25]:
+            flag = country_code_to_flag(cc)
+            name = country_name(cc)
+            lines.append(
+                f"| {flag} {name} (`{cc}`) | {count} | [txt](sub/countries/{cc}.txt) | [base64](sub/countries/{cc}_base64.txt) |"
+            )
+        lines.append("")
+
+    lines.append(end_marker)
+    block = "\n".join(lines)
+
+    prefix = content.split(start_marker, 1)[0]
+    suffix = content.split(end_marker, 1)[1]
+    readme_path.write_text(prefix + block + suffix, encoding="utf-8")

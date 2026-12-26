@@ -1,0 +1,35 @@
+{
+  "telegram_channels": [
+    "v2ray_outlineir",
+    "DirectVPN",
+    "v2rayng_org",
+    "freev2rayssh",
+    "vmess_vless_v2rayng",
+    "ProxyMTProto_tel",
+    "v2ray_configs_pool",
+    "PrivateVPNs",
+    "V2rayNGn",
+    "Outline_Vpn"
+  ],
+  "subscription_urls": [
+    "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+    "https://raw.githubusercontent.com/yebekhe/TVC/main/subscriptions/xray/normal/mix",
+    "https://raw.githubusercontent.com/ShatakVPN/ConfigForge-V2Ray/main/configs/all.txt"
+  ],
+  "settings": {
+    "max_pages_per_channel": 1,
+    "fetch_timeout": 15,
+    "max_configs_to_test": 400,
+    "max_export_servers": 10,
+    "youtube_adfree_countries": ["AL", "MD", "MM", "KH", "RU"],
+    "test_batch_size": 40,
+    "test_timeout": 6,
+    "test_workers": 20,
+    "max_latency_ms": 2500,
+    "gemini_test": true,
+    "gemini_url": "https://gemini.google.com/app",
+    "country_check_url": "https://www.cloudflare.com/cdn-cgi/trace",
+    "tag_prefix": "Collector",
+    "github_raw_base": ""
+  }
+}
