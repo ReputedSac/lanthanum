@@ -33,16 +33,16 @@
       "tag": "proxy",
       "outbounds": [
         "auto",
-        "🇺🇸 US | 71ms | Gemini | lanthanum",
-        "🇺🇸 US | 78ms | Gemini | lanthanum",
-        "🇺🇸 US | 86ms | Gemini | lanthanum",
-        "🇺🇸 US | 91ms | Gemini | lanthanum",
+        "🇺🇸 US | 84ms | Gemini | lanthanum",
         "🇺🇸 US | 92ms | Gemini | lanthanum",
-        "🇺🇸 US | 93ms | Gemini | lanthanum",
-        "🇺🇸 US | 99ms | Gemini | lanthanum",
-        "🇺🇸 US | 106ms | Gemini | lanthanum",
-        "🇺🇸 US | 107ms | Gemini | lanthanum",
-        "🇺🇸 US | 107ms | Gemini | lanthanum #2",
+        "🇨🇦 CA | 194ms | Gemini | lanthanum",
+        "🇨🇦 CA | 200ms | Gemini | lanthanum",
+        "🇲🇽 MX | 207ms | Gemini | Reality | lanthanum",
+        "🇲🇽 MX | 220ms | Gemini | Reality | lanthanum",
+        "🇳🇱 NL | 411ms | Gemini | lanthanum",
+        "🇪🇸 ES | 420ms | Gemini | lanthanum",
+        "🇩🇪 DE | 424ms | Gemini | lanthanum",
+        "🇬🇧 GB | 430ms | Gemini | lanthanum",
         "direct"
       ]
     },
@@ -50,16 +50,16 @@
       "type": "urltest",
       "tag": "auto",
       "outbounds": [
-        "🇺🇸 US | 71ms | Gemini | lanthanum",
-        "🇺🇸 US | 78ms | Gemini | lanthanum",
-        "🇺🇸 US | 86ms | Gemini | lanthanum",
-        "🇺🇸 US | 91ms | Gemini | lanthanum",
+        "🇺🇸 US | 84ms | Gemini | lanthanum",
         "🇺🇸 US | 92ms | Gemini | lanthanum",
-        "🇺🇸 US | 93ms | Gemini | lanthanum",
-        "🇺🇸 US | 99ms | Gemini | lanthanum",
-        "🇺🇸 US | 106ms | Gemini | lanthanum",
-        "🇺🇸 US | 107ms | Gemini | lanthanum",
-        "🇺🇸 US | 107ms | Gemini | lanthanum #2"
+        "🇨🇦 CA | 194ms | Gemini | lanthanum",
+        "🇨🇦 CA | 200ms | Gemini | lanthanum",
+        "🇲🇽 MX | 207ms | Gemini | Reality | lanthanum",
+        "🇲🇽 MX | 220ms | Gemini | Reality | lanthanum",
+        "🇳🇱 NL | 411ms | Gemini | lanthanum",
+        "🇪🇸 ES | 420ms | Gemini | lanthanum",
+        "🇩🇪 DE | 424ms | Gemini | lanthanum",
+        "🇬🇧 GB | 430ms | Gemini | lanthanum"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "3m",
@@ -67,8 +67,8 @@
     },
     {
       "type": "vmess",
-      "tag": "🇺🇸 US | 71ms | Gemini | lanthanum",
-      "server": "162.251.61.46",
+      "tag": "🇺🇸 US | 84ms | Gemini | lanthanum",
+      "server": "45.43.206.89",
       "server_port": 1270,
       "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
       "security": "auto",
@@ -80,61 +80,8 @@
     },
     {
       "type": "vmess",
-      "tag": "🇺🇸 US | 78ms | Gemini | lanthanum",
-      "server": "173.232.182.8",
-      "server_port": 1270,
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
-      "security": "auto",
-      "alter_id": 0,
-      "tls": {
-        "enabled": true,
-        "server_name": "xmfhlpy.com"
-      }
-    },
-    {
-      "type": "shadowsocks",
-      "tag": "🇺🇸 US | 86ms | Gemini | lanthanum",
-      "server": "162.211.120.107",
-      "server_port": 19999,
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    },
-    {
-      "type": "shadowsocks",
-      "tag": "🇺🇸 US | 91ms | Gemini | lanthanum",
-      "server": "173.249.164.36",
-      "server_port": 19999,
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    },
-    {
-      "type": "shadowsocks",
       "tag": "🇺🇸 US | 92ms | Gemini | lanthanum",
-      "server": "139.64.164.90",
-      "server_port": 19999,
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    },
-    {
-      "type": "shadowsocks",
-      "tag": "🇺🇸 US | 93ms | Gemini | lanthanum",
-      "server": "162.251.61.162",
-      "server_port": 19999,
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    },
-    {
-      "type": "shadowsocks",
-      "tag": "🇺🇸 US | 99ms | Gemini | lanthanum",
-      "server": "162.251.60.56",
-      "server_port": 19999,
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    },
-    {
-      "type": "vmess",
-      "tag": "🇺🇸 US | 106ms | Gemini | lanthanum",
-      "server": "216.152.155.197",
+      "server": "176.126.194.17",
       "server_port": 1270,
       "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
       "security": "auto",
@@ -146,24 +93,94 @@
     },
     {
       "type": "shadowsocks",
-      "tag": "🇺🇸 US | 107ms | Gemini | lanthanum",
-      "server": "167.88.62.7",
+      "tag": "🇨🇦 CA | 194ms | Gemini | lanthanum",
+      "server": "178.93.212.18",
       "server_port": 19999,
       "method": "aes-256-gcm",
       "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     },
     {
       "type": "vmess",
-      "tag": "🇺🇸 US | 107ms | Gemini | lanthanum #2",
-      "server": "92.113.194.8",
-      "server_port": 1270,
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "tag": "🇨🇦 CA | 200ms | Gemini | lanthanum",
+      "server": "134.195.196.211",
+      "server_port": 18000,
+      "uuid": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe",
       "security": "auto",
-      "alter_id": 0,
+      "alter_id": 0
+    },
+    {
+      "type": "vless",
+      "tag": "🇲🇽 MX | 207ms | Gemini | Reality | lanthanum",
+      "server": "151.242.20.25",
+      "server_port": 52014,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+      "flow": "xtls-rprx-vision",
       "tls": {
         "enabled": true,
-        "server_name": "xmfhlpy.com"
+        "server_name": "cloudflare.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "random"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+          "short_id": "d4b7e8c1a9f2b3e5"
+        }
       }
+    },
+    {
+      "type": "vless",
+      "tag": "🇲🇽 MX | 220ms | Gemini | Reality | lanthanum",
+      "server": "178.93.231.7",
+      "server_port": 52014,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "cloudflare.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+          "short_id": "d4b7e8c1a9f2b3e5"
+        }
+      }
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🇳🇱 NL | 411ms | Gemini | lanthanum",
+      "server": "95.155.131.135",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🇪🇸 ES | 420ms | Gemini | lanthanum",
+      "server": "5.188.181.201",
+      "server_port": 9001,
+      "method": "aes-256-cfb",
+      "password": "UkXRsXvR6buDMG2Y"
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🇩🇪 DE | 424ms | Gemini | lanthanum",
+      "server": "64.204.147.108",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🇬🇧 GB | 430ms | Gemini | lanthanum",
+      "server": "141.98.101.179",
+      "server_port": 443,
+      "method": "aes-128-gcm",
+      "password": "shadowsocks"
     },
     {
       "type": "direct",
