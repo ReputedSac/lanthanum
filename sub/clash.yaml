@@ -3,29 +3,9 @@ allow-lan: false
 mode: rule
 log-level: info
 proxies:
-- name: 🇺🇸 US | 138ms | Gemini | Reality | Collector
-  type: vless
-  server: 15.204.97.219
-  port: 23576
-  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: fuck.rkn
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
-    short-id: '01'
-- name: 🇺🇸 US | 159ms | Gemini | Collector
-  type: ss
-  server: 216.106.178.233
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 US | 194ms | Gemini | Collector
+- name: 🇺🇸 US | 71ms | Gemini | lanthanum
   type: vmess
-  server: 92.113.194.8
+  server: 162.251.61.46
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -33,59 +13,71 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇨🇦 CA | 198ms | Gemini | Collector
+- name: 🇺🇸 US | 78ms | Gemini | lanthanum
   type: vmess
-  server: 134.195.196.211
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  server: 173.232.182.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
   udp: true
-- name: 🇺🇸 US | 203ms | Gemini | Collector
-  type: ss
-  server: 67.220.67.58
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 US | 207ms | Gemini | Collector
-  type: ss
-  server: 67.220.71.124
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 US | 209ms | Gemini | Collector
-  type: vmess
-  server: 67.220.95.3
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-  udp: true
-- name: 🇺🇸 US | 233ms | Reality | Collector
-  type: vless
-  server: 207.244.243.12
-  port: 443
-  uuid: a33f9fb8-51bb-46d0-8d3a-6b54fdc15943
-  udp: true
-  flow: xtls-rprx-vision
   tls: true
-  servername: www.cloudflare.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: 7pnL_m6XftDfRH5Lue-2zI1a0XWg-xcQd5F8m5lqChg
-    short-id: d5f348390b201e86
-- name: 🇺🇸 US | 242ms | Gemini | Collector
+  servername: xmfhlpy.com
+- name: 🇺🇸 US | 86ms | Gemini | lanthanum
   type: ss
-  server: 185.215.132.9
+  server: 162.211.120.107
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇨🇦 CA | 249ms | Gemini | Collector
+- name: 🇺🇸 US | 91ms | Gemini | lanthanum
+  type: ss
+  server: 173.249.164.36
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 US | 92ms | Gemini | lanthanum
+  type: ss
+  server: 139.64.164.90
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 US | 93ms | Gemini | lanthanum
+  type: ss
+  server: 162.251.61.162
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 US | 99ms | Gemini | lanthanum
+  type: ss
+  server: 162.251.60.56
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 US | 106ms | Gemini | lanthanum
   type: vmess
-  server: 178.93.212.170
+  server: 216.152.155.197
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇺🇸 US | 107ms | Gemini | lanthanum
+  type: ss
+  server: 167.88.62.7
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '🇺🇸 US | 107ms | Gemini | lanthanum #2'
+  type: vmess
+  server: 92.113.194.8
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -98,45 +90,46 @@ proxy-groups:
   type: select
   proxies:
   - Auto
-  - 🇺🇸 US | 138ms | Gemini | Reality | Collector
-  - 🇺🇸 US | 159ms | Gemini | Collector
-  - 🇺🇸 US | 194ms | Gemini | Collector
-  - 🇨🇦 CA | 198ms | Gemini | Collector
-  - 🇺🇸 US | 203ms | Gemini | Collector
-  - 🇺🇸 US | 207ms | Gemini | Collector
-  - 🇺🇸 US | 209ms | Gemini | Collector
-  - 🇺🇸 US | 233ms | Reality | Collector
-  - 🇺🇸 US | 242ms | Gemini | Collector
-  - 🇨🇦 CA | 249ms | Gemini | Collector
+  - 🇺🇸 US | 71ms | Gemini | lanthanum
+  - 🇺🇸 US | 78ms | Gemini | lanthanum
+  - 🇺🇸 US | 86ms | Gemini | lanthanum
+  - 🇺🇸 US | 91ms | Gemini | lanthanum
+  - 🇺🇸 US | 92ms | Gemini | lanthanum
+  - 🇺🇸 US | 93ms | Gemini | lanthanum
+  - 🇺🇸 US | 99ms | Gemini | lanthanum
+  - 🇺🇸 US | 106ms | Gemini | lanthanum
+  - 🇺🇸 US | 107ms | Gemini | lanthanum
+  - '🇺🇸 US | 107ms | Gemini | lanthanum #2'
   - DIRECT
 - name: Auto
   type: url-test
   proxies:
-  - 🇺🇸 US | 138ms | Gemini | Reality | Collector
-  - 🇺🇸 US | 159ms | Gemini | Collector
-  - 🇺🇸 US | 194ms | Gemini | Collector
-  - 🇨🇦 CA | 198ms | Gemini | Collector
-  - 🇺🇸 US | 203ms | Gemini | Collector
-  - 🇺🇸 US | 207ms | Gemini | Collector
-  - 🇺🇸 US | 209ms | Gemini | Collector
-  - 🇺🇸 US | 233ms | Reality | Collector
-  - 🇺🇸 US | 242ms | Gemini | Collector
-  - 🇨🇦 CA | 249ms | Gemini | Collector
+  - 🇺🇸 US | 71ms | Gemini | lanthanum
+  - 🇺🇸 US | 78ms | Gemini | lanthanum
+  - 🇺🇸 US | 86ms | Gemini | lanthanum
+  - 🇺🇸 US | 91ms | Gemini | lanthanum
+  - 🇺🇸 US | 92ms | Gemini | lanthanum
+  - 🇺🇸 US | 93ms | Gemini | lanthanum
+  - 🇺🇸 US | 99ms | Gemini | lanthanum
+  - 🇺🇸 US | 106ms | Gemini | lanthanum
+  - 🇺🇸 US | 107ms | Gemini | lanthanum
+  - '🇺🇸 US | 107ms | Gemini | lanthanum #2'
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: Gemini
   type: url-test
   proxies:
-  - 🇺🇸 US | 138ms | Gemini | Reality | Collector
-  - 🇺🇸 US | 159ms | Gemini | Collector
-  - 🇺🇸 US | 194ms | Gemini | Collector
-  - 🇨🇦 CA | 198ms | Gemini | Collector
-  - 🇺🇸 US | 203ms | Gemini | Collector
-  - 🇺🇸 US | 207ms | Gemini | Collector
-  - 🇺🇸 US | 209ms | Gemini | Collector
-  - 🇺🇸 US | 242ms | Gemini | Collector
-  - 🇨🇦 CA | 249ms | Gemini | Collector
+  - 🇺🇸 US | 71ms | Gemini | lanthanum
+  - 🇺🇸 US | 78ms | Gemini | lanthanum
+  - 🇺🇸 US | 86ms | Gemini | lanthanum
+  - 🇺🇸 US | 91ms | Gemini | lanthanum
+  - 🇺🇸 US | 92ms | Gemini | lanthanum
+  - 🇺🇸 US | 93ms | Gemini | lanthanum
+  - 🇺🇸 US | 99ms | Gemini | lanthanum
+  - 🇺🇸 US | 106ms | Gemini | lanthanum
+  - 🇺🇸 US | 107ms | Gemini | lanthanum
+  - '🇺🇸 US | 107ms | Gemini | lanthanum #2'
   url: https://gemini.google.com/app
   interval: 300
   tolerance: 150

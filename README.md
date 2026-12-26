@@ -41,22 +41,19 @@
 ## 📊 آمار آخرین آپدیت
 
 <!-- STATS:START -->
-- **آخرین آپدیت (Last Updated):** `2026-12-26 13:35 UTC`
+- **آخرین آپدیت (Last Updated):** `2026-12-26 13:39 UTC`
 - **تعداد کل کانفیگ‌های سالم:** `10`
-- **کانفیگ‌های سازگار با Gemini:** `9`
+- **کانفیگ‌های سازگار با Gemini:** `10`
 - **تست اتصال (Sing-box):** `فعال`
 
 | پروتکل | تعداد | لینک ساده | لینک Base64 |
 | :--- | :---: | :--- | :--- |
-| `vless` | 2 | [txt](sub/protocols/vless.txt) | [base64](sub/protocols/vless_base64.txt) |
 | `vmess` | 4 | [txt](sub/protocols/vmess.txt) | [base64](sub/protocols/vmess_base64.txt) |
-| `ss` | 4 | [txt](sub/protocols/ss.txt) | [base64](sub/protocols/ss_base64.txt) |
-| `reality` | 2 | [txt](sub/protocols/reality.txt) | [base64](sub/protocols/reality_base64.txt) |
+| `ss` | 6 | [txt](sub/protocols/ss.txt) | [base64](sub/protocols/ss_base64.txt) |
 
 | کشور | تعداد | لینک ساده | لینک Base64 |
 | :--- | :---: | :--- | :--- |
-| 🇺🇸 United States (`US`) | 8 | [txt](sub/countries/US.txt) | [base64](sub/countries/US_base64.txt) |
-| 🇨🇦 Canada (`CA`) | 2 | [txt](sub/countries/CA.txt) | [base64](sub/countries/CA_base64.txt) |
+| 🇺🇸 United States (`US`) | 10 | [txt](sub/countries/US.txt) | [base64](sub/countries/US_base64.txt) |
 
 <!-- STATS:END -->
 
