@@ -33,16 +33,13 @@
       "tag": "proxy",
       "outbounds": [
         "auto",
-        "🇺🇸 US | 84ms | Gemini | lanthanum",
-        "🇺🇸 US | 92ms | Gemini | lanthanum",
-        "🇨🇦 CA | 194ms | Gemini | lanthanum",
-        "🇨🇦 CA | 200ms | Gemini | lanthanum",
-        "🇲🇽 MX | 207ms | Gemini | Reality | lanthanum",
-        "🇲🇽 MX | 220ms | Gemini | Reality | lanthanum",
-        "🇳🇱 NL | 411ms | Gemini | lanthanum",
-        "🇪🇸 ES | 420ms | Gemini | lanthanum",
-        "🇩🇪 DE | 424ms | Gemini | lanthanum",
-        "🇬🇧 GB | 430ms | Gemini | lanthanum",
+        "🇺🇸 US | 95ms | Gemini | Reality | lanthanum",
+        "🇺🇸 US | 140ms | Gemini | Reality | lanthanum",
+        "🇯🇵 JP | 419ms | Gemini | Reality | lanthanum",
+        "🇯🇵 JP | 448ms | Gemini | Reality | lanthanum",
+        "🇩🇪 DE | 599ms | Gemini | Reality | lanthanum",
+        "🇵🇱 PL | 2207ms | Gemini | Reality | lanthanum",
+        "🇮🇳 IN | 2210ms | Gemini | Reality | lanthanum",
         "direct"
       ]
     },
@@ -50,137 +47,166 @@
       "type": "urltest",
       "tag": "auto",
       "outbounds": [
-        "🇺🇸 US | 84ms | Gemini | lanthanum",
-        "🇺🇸 US | 92ms | Gemini | lanthanum",
-        "🇨🇦 CA | 194ms | Gemini | lanthanum",
-        "🇨🇦 CA | 200ms | Gemini | lanthanum",
-        "🇲🇽 MX | 207ms | Gemini | Reality | lanthanum",
-        "🇲🇽 MX | 220ms | Gemini | Reality | lanthanum",
-        "🇳🇱 NL | 411ms | Gemini | lanthanum",
-        "🇪🇸 ES | 420ms | Gemini | lanthanum",
-        "🇩🇪 DE | 424ms | Gemini | lanthanum",
-        "🇬🇧 GB | 430ms | Gemini | lanthanum"
+        "🇺🇸 US | 95ms | Gemini | Reality | lanthanum",
+        "🇺🇸 US | 140ms | Gemini | Reality | lanthanum",
+        "🇯🇵 JP | 419ms | Gemini | Reality | lanthanum",
+        "🇯🇵 JP | 448ms | Gemini | Reality | lanthanum",
+        "🇩🇪 DE | 599ms | Gemini | Reality | lanthanum",
+        "🇵🇱 PL | 2207ms | Gemini | Reality | lanthanum",
+        "🇮🇳 IN | 2210ms | Gemini | Reality | lanthanum"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "3m",
       "tolerance": 100
     },
     {
-      "type": "vmess",
-      "tag": "🇺🇸 US | 84ms | Gemini | lanthanum",
-      "server": "45.43.206.89",
-      "server_port": 1270,
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
-      "security": "auto",
-      "alter_id": 0,
-      "tls": {
-        "enabled": true,
-        "server_name": "xmfhlpy.com"
-      }
-    },
-    {
-      "type": "vmess",
-      "tag": "🇺🇸 US | 92ms | Gemini | lanthanum",
-      "server": "176.126.194.17",
-      "server_port": 1270,
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
-      "security": "auto",
-      "alter_id": 0,
-      "tls": {
-        "enabled": true,
-        "server_name": "xmfhlpy.com"
-      }
-    },
-    {
-      "type": "shadowsocks",
-      "tag": "🇨🇦 CA | 194ms | Gemini | lanthanum",
-      "server": "178.93.212.18",
-      "server_port": 19999,
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    },
-    {
-      "type": "vmess",
-      "tag": "🇨🇦 CA | 200ms | Gemini | lanthanum",
-      "server": "134.195.196.211",
-      "server_port": 18000,
-      "uuid": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe",
-      "security": "auto",
-      "alter_id": 0
-    },
-    {
       "type": "vless",
-      "tag": "🇲🇽 MX | 207ms | Gemini | Reality | lanthanum",
-      "server": "151.242.20.25",
-      "server_port": 52014,
-      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+      "tag": "🇺🇸 US | 95ms | Gemini | Reality | lanthanum",
+      "server": "15.204.97.219",
+      "server_port": 23576,
+      "uuid": "48ff2b70-e180-582f-8866-d9a2edeed5f5",
       "flow": "xtls-rprx-vision",
       "tls": {
         "enabled": true,
-        "server_name": "cloudflare.com",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "random"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
-          "short_id": "d4b7e8c1a9f2b3e5"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇲🇽 MX | 220ms | Gemini | Reality | lanthanum",
-      "server": "178.93.231.7",
-      "server_port": 52014,
-      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "cloudflare.com",
+        "server_name": "fuck.rkn",
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
         },
         "reality": {
           "enabled": true,
+          "public_key": "1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s",
+          "short_id": "01"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇺🇸 US | 140ms | Gemini | Reality | lanthanum",
+      "server": "176.126.194.25",
+      "server_port": 52014,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "cloudflare.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
           "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
           "short_id": "d4b7e8c1a9f2b3e5"
         }
       }
     },
     {
-      "type": "shadowsocks",
-      "tag": "🇳🇱 NL | 411ms | Gemini | lanthanum",
-      "server": "95.155.131.135",
-      "server_port": 19999,
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    },
-    {
-      "type": "shadowsocks",
-      "tag": "🇪🇸 ES | 420ms | Gemini | lanthanum",
-      "server": "5.188.181.201",
-      "server_port": 9001,
-      "method": "aes-256-cfb",
-      "password": "UkXRsXvR6buDMG2Y"
-    },
-    {
-      "type": "shadowsocks",
-      "tag": "🇩🇪 DE | 424ms | Gemini | lanthanum",
-      "server": "64.204.147.108",
-      "server_port": 19999,
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    },
-    {
-      "type": "shadowsocks",
-      "tag": "🇬🇧 GB | 430ms | Gemini | lanthanum",
-      "server": "141.98.101.179",
+      "type": "vless",
+      "tag": "🇯🇵 JP | 419ms | Gemini | Reality | lanthanum",
+      "server": "158.101.151.157",
       "server_port": 443,
-      "method": "aes-128-gcm",
-      "password": "shadowsocks"
+      "uuid": "66171cbe-0b4b-4b24-99f6-d5a822f4dc9a",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.microsoft.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "99eQkMBHqOEKororOWKFlmH8M0o9VaVpV9w1vQIxhz8",
+          "short_id": "684c7531e599dec0"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇯🇵 JP | 448ms | Gemini | Reality | lanthanum",
+      "server": "38.207.136.179",
+      "server_port": 443,
+      "uuid": "aadf7985-9cc4-456b-b8ec-7cdd7d5f11a6",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.apple.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "safari"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "qU5Hj4zl68gH-PoXoM8mFW0Ow0HT0xbxsbwgk5aQ0Co",
+          "short_id": "e60808a5876b245d"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇩🇪 DE | 599ms | Gemini | Reality | lanthanum",
+      "server": "45.13.226.225",
+      "server_port": 443,
+      "uuid": "b28b961d-a230-4259-918d-57230f1a74eb",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.ubuntu.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "0Ja5mPh9DFuigzQVeCBS-IXirEU4SrK6Q5IL0zhkJTE",
+          "short_id": "ddb51529ec3fe73a"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇵🇱 PL | 2207ms | Gemini | Reality | lanthanum",
+      "server": "2.26.89.92",
+      "server_port": 443,
+      "uuid": "2c6a3a26-6971-4011-8f09-3caa3338d775",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "assets-sh-1.worlds-aii-agents.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "dHi5I5cJwSA87A6dOgt5opttqpXudUDt1tg3JX98tE8",
+          "short_id": "546e8403f5ba85cc"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇮🇳 IN | 2210ms | Gemini | Reality | lanthanum",
+      "server": "178.212.35.198",
+      "server_port": 443,
+      "uuid": "6bdc8320-7eae-46fc-be08-f5f54e65dfc8",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.cloudflare.com",
+        "alpn": [
+          "h3"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q",
+          "short_id": "6bdc8320"
+        }
+      }
     },
     {
       "type": "direct",
