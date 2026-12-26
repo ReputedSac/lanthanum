@@ -56,6 +56,23 @@ def parse_args() -> argparse.Namespace:
         default=None,
         help="Override max_configs_to_test from sources.json.",
     )
+    parser.add_argument(
+        "--skip-telegram",
+        action="store_true",
+        help="Skip Telegram channels (useful when running from Iran where t.me is blocked).",
+    )
+    parser.add_argument(
+        "--stop-at",
+        type=int,
+        default=0,
+        help="Stop testing early once this many alive nodes are found (0 = test all).",
+    )
+    parser.add_argument(
+        "--max-latency",
+        type=int,
+        default=None,
+        help="Override max_latency_ms from sources.json.",
+    )
     return parser.parse_args()
 
 
@@ -67,7 +84,7 @@ def main() -> int:
 
     config = load_config(config_path)
     settings = config.get("settings", {})
-    channels = config.get("telegram_channels", [])
+    channels = [] if args.skip_telegram else config.get("telegram_channels", [])
     sub_urls = config.get("subscription_urls", [])
 
     print(f"[collector] Fetching from {len(channels)} Telegram channels and {len(sub_urls)} subscriptions...")
@@ -113,12 +130,13 @@ def main() -> int:
                 batch_size=int(settings.get("test_batch_size", 40)),
                 timeout=int(settings.get("test_timeout", 6)),
                 workers=int(settings.get("test_workers", 20)),
-                max_latency_ms=int(settings.get("max_latency_ms", 2500)),
+                max_latency_ms=args.max_latency or int(settings.get("max_latency_ms", 2500)),
                 gemini_test=gemini_enabled,
                 gemini_url=str(settings.get("gemini_url", "https://gemini.google.com/app")),
                 country_check_url=str(
                     settings.get("country_check_url", "https://www.cloudflare.com/cdn-cgi/trace")
                 ),
+                stop_at=int(args.stop_at or 0),
             )
             tested = True
             print(f"[collector] Alive nodes: {len(nodes)}")

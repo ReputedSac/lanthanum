@@ -319,6 +319,7 @@ def test_nodes(
     gemini_test: bool = True,
     gemini_url: str = "https://gemini.google.com/app",
     country_check_url: str = "https://www.cloudflare.com/cdn-cgi/trace",
+    stop_at: int = 0,
 ) -> list[dict[str, Any]]:
     """Test a list of parsed nodes using sing-box and return working ones sorted by latency."""
     binary = singbox_bin or find_singbox_binary()
@@ -348,6 +349,9 @@ def test_nodes(
         )
         print(f"[test] Batch {batch_num}/{total_batches}: {len(passed)} alive")
         all_working.extend(passed)
+        if stop_at > 0 and len(all_working) >= stop_at:
+            print(f"[test] Reached target of {stop_at} alive nodes; stopping early.")
+            break
 
     all_working.sort(key=lambda n: n.get("latency_ms", 99999))
     return all_working
