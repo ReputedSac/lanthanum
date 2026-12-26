@@ -3,59 +3,47 @@ allow-lan: false
 mode: rule
 log-level: info
 proxies:
-- name: 🇺🇸 US | 95ms | Gemini | Reality | lanthanum
+- name: 🇺🇸 US | 323ms | Gemini | Reality | lanthanum
   type: vless
-  server: 15.204.97.219
-  port: 23576
-  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: fuck.rkn
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
-    short-id: '01'
-- name: 🇺🇸 US | 140ms | Gemini | Reality | lanthanum
-  type: vless
-  server: 176.126.194.25
+  server: 193.151.163.7
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   udp: true
   flow: xtls-rprx-vision
   tls: true
   servername: cloudflare.com
-  client-fingerprint: firefox
+  client-fingerprint: chrome
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
-- name: 🇯🇵 JP | 419ms | Gemini | Reality | lanthanum
+- name: 🇳🇱 NL | 559ms | Gemini | Reality | lanthanum
   type: vless
-  server: 158.101.151.157
+  server: 13.141.37.212
   port: 443
-  uuid: 66171cbe-0b4b-4b24-99f6-d5a822f4dc9a
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
   udp: true
-  flow: xtls-rprx-vision
   tls: true
-  servername: www.microsoft.com
-  client-fingerprint: firefox
+  servername: 15b171g.nl7.h1clayd.click
+  client-fingerprint: chrome
   reality-opts:
-    public-key: 99eQkMBHqOEKororOWKFlmH8M0o9VaVpV9w1vQIxhz8
-    short-id: 684c7531e599dec0
-- name: 🇯🇵 JP | 448ms | Gemini | Reality | lanthanum
+    public-key: zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE
+    short-id: 50a749f0eccb628c
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 5b79e8a94241
+- name: 🇳🇱 NL | 562ms | Gemini | Reality | lanthanum
   type: vless
-  server: 38.207.136.179
+  server: 66.248.205.34
   port: 443
-  uuid: aadf7985-9cc4-456b-b8ec-7cdd7d5f11a6
+  uuid: 97e864de-1ea1-4b12-8196-f9c98c56d2b2
   udp: true
-  flow: xtls-rprx-vision
   tls: true
-  servername: www.apple.com
-  client-fingerprint: safari
+  servername: www.cloudflare.com
+  client-fingerprint: chrome
   reality-opts:
-    public-key: qU5Hj4zl68gH-PoXoM8mFW0Ow0HT0xbxsbwgk5aQ0Co
-    short-id: e60808a5876b245d
-- name: 🇩🇪 DE | 599ms | Gemini | Reality | lanthanum
+    public-key: ubwwgSSyLXMbD4Qq9EVDcekBJTa4FjqNWEaBbZ4M23o
+    short-id: bd35a069790bc427
+- name: 🇩🇪 DE | 603ms | Gemini | Reality | lanthanum
   type: vless
   server: 45.13.226.225
   port: 443
@@ -68,112 +56,127 @@ proxies:
   reality-opts:
     public-key: 0Ja5mPh9DFuigzQVeCBS-IXirEU4SrK6Q5IL0zhkJTE
     short-id: ddb51529ec3fe73a
-- name: 🇫🇷 FR | 641ms | Reality | lanthanum
-  type: vless
-  server: 9.247.23.209
-  port: 443
-  uuid: b9bfa54d-bc44-4592-a6d6-89a9665d286f
+- name: 🇩🇪 DE | 636ms | Gemini | lanthanum
+  type: hysteria2
+  server: 179.61.138.145
+  port: 36264
+  password: vpnjEY
   udp: true
-  flow: xtls-rprx-vision
+  sni: de2.jey.cc.cd
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: Telegram@vpnjey
+- name: 🇺🇸 US | 148ms | Gemini | lanthanum
+  type: vless
+  server: 104.21.89.251
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  udp: true
   tls: true
-  servername: mother-earth.fyi
+  servername: xx.jimobenpao.com
   client-fingerprint: chrome
-  reality-opts:
-    public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
-    short-id: ''
-- name: 🇫🇮 FI | 912ms | Reality | lanthanum
+  alpn:
+  - http/1.1
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇨🇦 CA | 394ms | Gemini | lanthanum
   type: vless
-  server: 5da348t.fi21.h1clayd.shop
+  server: aws48-a255.ir-learn.com
   port: 443
-  uuid: 2fdf0aa3-2133-471b-a20e-c1abcf3fee74
+  uuid: 96ef3729-5154-4be4-a050-92e7f1d7088e
   udp: true
-  flow: xtls-rprx-vision
   tls: true
-  servername: 5da348t.fi21.h1clayd.shop
+  servername: aws48-a255.ir-learn.com
   client-fingerprint: chrome
-  reality-opts:
-    public-key: YTIQithMLctGvyJ_jWKFwogPPLql_i0Sp9eD5-wlRnA
-    short-id: 25df9556b53873fd
-- name: 🇳🇱 NL | 1024ms | Reality | lanthanum
+  alpn:
+  - http/1.1
+  network: ws
+  ws-opts:
+    path: /Cpanel/Api/Logs/key=r8324wmvfdr2r5jzl5sd0dhxwu19h6dlpdw3xztiay6crnxjsblm2wo6bhhryulu
+- name: 🇮🇪 IE | 665ms | Gemini | lanthanum
   type: vless
-  server: 72.56.38.83
+  server: aws14-9484.ir-learn.com
   port: 443
-  uuid: 1e2b9c0c-4f9b-56f5-a062-1c4f2d2aa200
+  uuid: 50a6b5fc-c9f5-47f3-a419-d5f130afc5d9
   udp: true
-  flow: xtls-rprx-vision
   tls: true
-  servername: absolute-disaster.org
+  servername: aws14-9484.ir-learn.com
   client-fingerprint: chrome
-  reality-opts:
-    public-key: ZzIetLcQtENjIXQ9XZqFo8p3J81p8Emj0wi51Uy07n8
-    short-id: ''
-- name: 🇵🇱 PL | 2207ms | Gemini | Reality | lanthanum
+  alpn:
+  - http/1.1
+  network: ws
+  ws-opts:
+    path: /Cpanel/Api/Logs/key=y9vfh21uzkfvkfxtlfcss1mluazir9oayifp75107obquqkjrtf9zgz3m4h97dji
+- name: 🇬🇧 GB | 693ms | Gemini | lanthanum
   type: vless
-  server: 2.26.89.92
+  server: 51.24.252.205
   port: 443
-  uuid: 2c6a3a26-6971-4011-8f09-3caa3338d775
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: assets-sh-1.worlds-aii-agents.com
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: dHi5I5cJwSA87A6dOgt5opttqpXudUDt1tg3JX98tE8
-    short-id: 546e8403f5ba85cc
-- name: 🇮🇳 IN | 2210ms | Gemini | Reality | lanthanum
-  type: vless
-  server: 178.212.35.198
-  port: 443
-  uuid: 6bdc8320-7eae-46fc-be08-f5f54e65dfc8
+  uuid: 1d00151e-a3c7-479a-877a-0aac4011c6cb
   udp: true
   tls: true
-  servername: www.cloudflare.com
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: 3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q
-    short-id: 6bdc8320
+  servername: aws94-bffb.ir-learn.com
+  client-fingerprint: chrome
+  alpn:
+  - http/1.1
+  network: ws
+  ws-opts:
+    path: /Cpanel/Api/Logs/key=sizj2d94osy1kus5vapiph9bfy63clwxsri3zj23dsowmruep9scpmv2qeuofikw
+- name: 🇸🇬 SG | 718ms | Gemini | lanthanum
+  type: trojan
+  server: 43.156.36.253
+  port: 443
+  password: WvH8ooM9hom4KOOJHFJz1x5umE0aV4R0
+  udp: true
+  sni: tx-hy2
+  skip-cert-verify: true
 proxy-groups:
 - name: Proxy
   type: select
   proxies:
   - Auto
-  - 🇺🇸 US | 95ms | Gemini | Reality | lanthanum
-  - 🇺🇸 US | 140ms | Gemini | Reality | lanthanum
-  - 🇯🇵 JP | 419ms | Gemini | Reality | lanthanum
-  - 🇯🇵 JP | 448ms | Gemini | Reality | lanthanum
-  - 🇩🇪 DE | 599ms | Gemini | Reality | lanthanum
-  - 🇫🇷 FR | 641ms | Reality | lanthanum
-  - 🇫🇮 FI | 912ms | Reality | lanthanum
-  - 🇳🇱 NL | 1024ms | Reality | lanthanum
-  - 🇵🇱 PL | 2207ms | Gemini | Reality | lanthanum
-  - 🇮🇳 IN | 2210ms | Gemini | Reality | lanthanum
+  - 🇺🇸 US | 323ms | Gemini | Reality | lanthanum
+  - 🇳🇱 NL | 559ms | Gemini | Reality | lanthanum
+  - 🇳🇱 NL | 562ms | Gemini | Reality | lanthanum
+  - 🇩🇪 DE | 603ms | Gemini | Reality | lanthanum
+  - 🇩🇪 DE | 636ms | Gemini | lanthanum
+  - 🇺🇸 US | 148ms | Gemini | lanthanum
+  - 🇨🇦 CA | 394ms | Gemini | lanthanum
+  - 🇮🇪 IE | 665ms | Gemini | lanthanum
+  - 🇬🇧 GB | 693ms | Gemini | lanthanum
+  - 🇸🇬 SG | 718ms | Gemini | lanthanum
   - DIRECT
 - name: Auto
   type: url-test
   proxies:
-  - 🇺🇸 US | 95ms | Gemini | Reality | lanthanum
-  - 🇺🇸 US | 140ms | Gemini | Reality | lanthanum
-  - 🇯🇵 JP | 419ms | Gemini | Reality | lanthanum
-  - 🇯🇵 JP | 448ms | Gemini | Reality | lanthanum
-  - 🇩🇪 DE | 599ms | Gemini | Reality | lanthanum
-  - 🇫🇷 FR | 641ms | Reality | lanthanum
-  - 🇫🇮 FI | 912ms | Reality | lanthanum
-  - 🇳🇱 NL | 1024ms | Reality | lanthanum
-  - 🇵🇱 PL | 2207ms | Gemini | Reality | lanthanum
-  - 🇮🇳 IN | 2210ms | Gemini | Reality | lanthanum
+  - 🇺🇸 US | 323ms | Gemini | Reality | lanthanum
+  - 🇳🇱 NL | 559ms | Gemini | Reality | lanthanum
+  - 🇳🇱 NL | 562ms | Gemini | Reality | lanthanum
+  - 🇩🇪 DE | 603ms | Gemini | Reality | lanthanum
+  - 🇩🇪 DE | 636ms | Gemini | lanthanum
+  - 🇺🇸 US | 148ms | Gemini | lanthanum
+  - 🇨🇦 CA | 394ms | Gemini | lanthanum
+  - 🇮🇪 IE | 665ms | Gemini | lanthanum
+  - 🇬🇧 GB | 693ms | Gemini | lanthanum
+  - 🇸🇬 SG | 718ms | Gemini | lanthanum
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: Gemini
   type: url-test
   proxies:
-  - 🇺🇸 US | 95ms | Gemini | Reality | lanthanum
-  - 🇺🇸 US | 140ms | Gemini | Reality | lanthanum
-  - 🇯🇵 JP | 419ms | Gemini | Reality | lanthanum
-  - 🇯🇵 JP | 448ms | Gemini | Reality | lanthanum
-  - 🇩🇪 DE | 599ms | Gemini | Reality | lanthanum
-  - 🇵🇱 PL | 2207ms | Gemini | Reality | lanthanum
-  - 🇮🇳 IN | 2210ms | Gemini | Reality | lanthanum
+  - 🇺🇸 US | 323ms | Gemini | Reality | lanthanum
+  - 🇳🇱 NL | 559ms | Gemini | Reality | lanthanum
+  - 🇳🇱 NL | 562ms | Gemini | Reality | lanthanum
+  - 🇩🇪 DE | 603ms | Gemini | Reality | lanthanum
+  - 🇩🇪 DE | 636ms | Gemini | lanthanum
+  - 🇺🇸 US | 148ms | Gemini | lanthanum
+  - 🇨🇦 CA | 394ms | Gemini | lanthanum
+  - 🇮🇪 IE | 665ms | Gemini | lanthanum
+  - 🇬🇧 GB | 693ms | Gemini | lanthanum
+  - 🇸🇬 SG | 718ms | Gemini | lanthanum
   url: https://gemini.google.com/app
   interval: 300
   tolerance: 150

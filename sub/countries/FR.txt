@@ -1,1 +1,0 @@
-vless://b9bfa54d-bc44-4592-a6d6-89a9665d286f@9.247.23.209:443/?type=tcp&encryption=none&flow=xtls-rprx-vision&sni=mother-earth.fyi&fp=chrome&security=reality&pbk=SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc&sid=#%F0%9F%87%AB%F0%9F%87%B7%20FR%20%7C%20641ms%20%7C%20Reality%20%7C%20lanthanum
