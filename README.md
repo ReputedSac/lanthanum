@@ -1,44 +1,73 @@
-# V2Ray / Sing-box Config Collector 🚀
+<p align="center">
+  <img src="assets/banner.png" alt="Lanthanum Banner" width="100%">
+</p>
 
-جمع‌آوری خودکار، حذف تکراری‌ها، تست اتصال واقعی با **Sing-box**، تشخیص کشور خروجی، **تست در دسترس بودن Gemini** و تولید لینک‌های Subscription در فرمت‌های مختلف به‌صورت ساعتی با GitHub Actions.
+<h1 align="center">⚡ Lanthanum — Smart V2Ray / Sing-box Collector</h1>
 
-## ✨ امکانات
+<p align="center">
+  <a href="https://github.com/ReputedSac/lanthanum/actions/workflows/update.yml"><img src="https://github.com/ReputedSac/lanthanum/actions/workflows/update.yml/badge.svg" alt="Update Subscriptions"></a>
+  <img src="https://img.shields.io/badge/Update-Every%201%20Hour-38bdf8?style=flat-square" alt="Every 1 Hour">
+  <img src="https://img.shields.io/badge/Max%20Servers-10%20Clean-34d399?style=flat-square" alt="Max 10 Servers">
+  <img src="https://img.shields.io/badge/Gemini-Tested-a78bfa?style=flat-square" alt="Gemini Tested">
+  <img src="https://img.shields.io/badge/YouTube-AdFree%20Slot-fb7185?style=flat-square" alt="YouTube AdFree">
+  <img src="https://img.shields.io/badge/License-MIT-94a3b8?style=flat-square" alt="MIT License">
+</p>
 
-- **منابع متنوع:** **۱۸۶ کانال عمومی تلگرام** (`t.me/s/...`) + **۱۳ لینک Subscription و ریپوی فعال گیتهاب** (همگی بررسی‌شده و دارای HTTP 200)
-- **پروتکل‌های پشتیبانی‌شده:** `VLESS` (و `Reality`)، `VMess`، `Trojan`، `Shadowsocks (SS)`، `Hysteria2 / hy2`، `TUIC`، `WireGuard`
-- **تست واقعی اتصال و پینگ:** با هسته `sing-box` به‌صورت دسته‌ای (batch) و همزمان
-- **تشخیص کشور خروجی:** با `cloudflare.com/cdn-cgi/trace` و نام‌گذاری با پرچم کشور
-- **سقف تعداد سرورها (سبک برای کلاینت):** در خروجی نهایی حداکثر **۱۰ سرور** برتر قرار می‌گیرد (`max_export_servers: 10`)
-- **سرور مخصوص یوتیوب بدون تبلیغ (`YT-AdFree`):** یک جایگاه برای بهترین سرور از کشورهای بدون تبلیغات یوتیوب (`AL`، `MD`، `MM`، `KH`، `RU`) رزرو می‌شود
-- **تست Gemini:** بررسی کشور خروجی (حذف کشورهای تحریم‌شده مثل `IR`, `RU`, `CN`, `HK` و ...) + بررسی کامل HTML پاسخ `https://gemini.google.com/app` و جداسازی نودهای سازگار با Gemini
-- **خروجی‌های آماده:**
-  - `sub/all.txt` و `sub/all_base64.txt` — همه کانفیگ‌های سالم
-  - `sub/gemini.txt` و `sub/gemini_base64.txt` — فقط کانفیگ‌های سازگار با Gemini
-  - `sub/protocols/*.txt` و `*_base64.txt` — تفکیک‌شده بر اساس پروتکل (`vless`, `reality`, `vmess`, `trojan`, `ss`, `hysteria2`, `tuic`, `wireguard`)
-  - `sub/countries/*.txt` و `*_base64.txt` — تفکیک‌شده بر اساس کشور
-  - `sub/singbox.json` و `sub/singbox_gemini.json` — خروجی آماده برای **Sing-box**
-  - `sub/clash.yaml` و `sub/clash_gemini.yaml` — خروجی آماده برای **Clash / Mihomo**
-- **بروزرسانی خودکار:** هر ۱ ساعت از طریق GitHub Actions
+<p align="center">
+  <a href="#english">English</a> • <a href="#فارسی">فارسی</a> • <a href="https://reputedsac.github.io/lanthanum/">Live Dashboard</a>
+</p>
 
-## 🌐 داشبورد وب و لینک هوشمند (Smart Subscription)
+---
 
-این پروژه هم یک **داشبورد مدرن و تاریک** ([`docs/index.html`](docs/index.html)) دارد و هم یک **Cloudflare Worker هوشمند** ([`worker/index.js`](worker/index.js)):
+## English
 
-- **روی GitHub Pages (بدون نیاز به هیچ سرویس اضافه):**
-  از **Settings → Pages → Branch: `main` / `/docs`** فعالش کن تا روی `https://reputedsac.github.io/lanthanum/` بالا بیاد (با لیست زنده‌ی سرورها، فیلتر Gemini/YT-AdFree، QR Code و دکمه‌ی ایمپورت یک‌کلیکی برای Hiddify، v2rayNG، Sing-box، Clash، Shadowrocket و Streisand).
-- **روی Cloudflare Workers (تک‌لینک واقعی هوشمند بر اساس `User-Agent`):**
-  - وقتی توی **مرورگر** باز میشه → همون داشبورد شیک رو نشون میده.
-  - وقتی توی **Clash / Mihomo** باز میشه → `sub/clash.yaml` برمی‌گردونه.
-  - وقتی توی **Sing-box / SFA / SFI / SFM** باز میشه → `sub/singbox.json` برمی‌گردونه.
-  - وقتی توی **v2rayNG / Hiddify / Shadowrocket / Streisand** و بقیه باز میشه → `sub/all_base64.txt` برمی‌گردونه (با هدرهای `profile-title: Lanthanum` و `profile-update-interval: 1`).
-  - همچنین با `?format=gemini`، `?format=clash`، `?format=singbox`، `?format=base64` و `?format=plain` قابل فراخوانیه.
+A fast, automated, and lightweight **V2Ray / Sing-box / Clash** config collector. Every hour, GitHub Actions gathers configs from **186 Telegram channels** and **13 verified GitHub subscriptions**, tests them live with **Sing-box** (auto-bisecting invalid batches), checks **exit country & Gemini availability**, reserves a **YouTube Ad-Free** server, and publishes only the **top 10 diverse servers** so clients stay crisp and fast.
 
-  دیپلوی سریع:
-  ```bash
-  cd worker && npx wrangler deploy
-  ```
+### ✨ Highlights
+- **Smart Cap (Max 10 Servers)**: Never floods your client with thousands of dead links.
+- **Live Sing-box Testing**: Real connectivity, latency, and exit-country detection with automatic batch bisecting.
+- **Country Diversity**: Caps each country (`max_per_country: 2`) so US runners don't fill all 10 slots with US servers.
+- **Gemini Verified**: Filters sanctioned exit countries + checks full `gemini.google.com/app` HTML.
+- **YouTube Ad-Free Slot**: Reserves 1 slot for `AL` / `MD` / `MM` / `KH` / `RU` when available.
+- **Multi-Protocol**: `VLESS` (`Reality`), `VMess`, `Trojan`, `Shadowsocks`, `Hysteria2`, `TUIC`, `WireGuard`.
+- **Smart Dashboard & Worker**: Includes a dark-mode web UI ([`docs/index.html`](docs/index.html)) and a User-Agent-aware Cloudflare Worker ([`worker/index.js`](worker/index.js)).
 
-## 📊 آمار آخرین آپدیت
+### 🔗 Subscription Links
+
+| Format | Raw | Subscription (Base64 / Ready) |
+| :--- | :--- | :--- |
+| **Mix (Top 10)** | [Raw](https://raw.githubusercontent.com/ReputedSac/lanthanum/main/sub/all.txt) | [Sub](https://raw.githubusercontent.com/ReputedSac/lanthanum/main/sub/all_base64.txt) |
+| **✨ Gemini Ready** | [Raw](https://raw.githubusercontent.com/ReputedSac/lanthanum/main/sub/gemini.txt) | [Sub](https://raw.githubusercontent.com/ReputedSac/lanthanum/main/sub/gemini_base64.txt) |
+| **📦 Sing-box** | [JSON](https://raw.githubusercontent.com/ReputedSac/lanthanum/main/sub/singbox.json) | [Gemini JSON](https://raw.githubusercontent.com/ReputedSac/lanthanum/main/sub/singbox_gemini.json) |
+| **🐱 Clash / Mihomo** | [YAML](https://raw.githubusercontent.com/ReputedSac/lanthanum/main/sub/clash.yaml) | [Gemini YAML](https://raw.githubusercontent.com/ReputedSac/lanthanum/main/sub/clash_gemini.yaml) |
+| **📊 Stats** | [JSON](https://raw.githubusercontent.com/ReputedSac/lanthanum/main/sub/stats.json) | [Dashboard](https://reputedsac.github.io/lanthanum/) |
+
+---
+
+## فارسی
+
+یک جمع‌آوری‌کننده‌ی حرفه‌ای، سبک و هوشمند کانفیگ‌های **V2Ray / Sing-box / Clash**. هر **۱ ساعت** با GitHub Actions از **۱۸۶ کانال عمومی تلگرام** و **۱۳ لینک Subscription فعال گیتهاب** جمع‌آوری، با هسته‌ی **Sing-box** به‌صورت واقعی تست، بر اساس کشور و دسترسی **Gemini** بررسی و فقط **۱۰ سرور برتر و متنوع** (به‌همراه رزرو یک سرور **یوتیوب بدون تبلیغ**) منتشر می‌شود تا کلاینت هیچ‌وقت سنگین یا هنگ نکند.
+
+### ✨ امکانات کلیدی
+- **سقف ۱۰ سرور برتر**: هیچ‌وقت ساب سنگین و چند هزارتایی تحویل کلاینت نمی‌دهد.
+- **تست زنده با Sing-box**: تشخیص پینگ و کشور واقعی + تقسیم خودکار (bisect) دسته‌هایی که نود خراب دارند.
+- **تنوع کشورها**: حداکثر ۲ سرور از هر کشور (`max_per_country: 2`) تا خروجی فقط آمریکا نشود.
+- **تست دقیق Gemini**: فیلتر کشورهای تحریم‌شده + بررسی کامل پاسخ HTML صفحه‌ی `gemini.google.com/app`.
+- **سرور مخصوص یوتیوب بدون تبلیغ (`YT-AdFree`)**: رزرو یک جایگاه برای `AL` / `MD` / `MM` / `KH` / `RU`.
+- **پشتیبانی از همه‌ی پروتکل‌ها**: `VLESS` (`Reality`)، `VMess`، `Trojan`، `Shadowsocks`، `Hysteria2`، `TUIC`، `WireGuard`.
+- **داشبورد شیک و لینک واحد هوشمند**: هم داشبورد تاریک GitHub Pages ([`docs/index.html`](docs/index.html)) و هم Cloudflare Worker هوشمند بر اساس `User-Agent` ([`worker/index.js`](worker/index.js)).
+
+### 🔗 لینک‌های Subscription
+
+| فرمت | لینک خام | لینک سابسکریپشن (آماده) |
+| :--- | :--- | :--- |
+| **ترکیبی (۱۰ سرور برتر)** | [Raw](https://raw.githubusercontent.com/ReputedSac/lanthanum/main/sub/all.txt) | [Sub](https://raw.githubusercontent.com/ReputedSac/lanthanum/main/sub/all_base64.txt) |
+| **✨ سازگار با Gemini** | [Raw](https://raw.githubusercontent.com/ReputedSac/lanthanum/main/sub/gemini.txt) | [Sub](https://raw.githubusercontent.com/ReputedSac/lanthanum/main/sub/gemini_base64.txt) |
+| **📦 Sing-box** | [JSON](https://raw.githubusercontent.com/ReputedSac/lanthanum/main/sub/singbox.json) | [Gemini JSON](https://raw.githubusercontent.com/ReputedSac/lanthanum/main/sub/singbox_gemini.json) |
+| **🐱 Clash / Mihomo** | [YAML](https://raw.githubusercontent.com/ReputedSac/lanthanum/main/sub/clash.yaml) | [Gemini YAML](https://raw.githubusercontent.com/ReputedSac/lanthanum/main/sub/clash_gemini.yaml) |
+| **📊 آمار زنده** | [JSON](https://raw.githubusercontent.com/ReputedSac/lanthanum/main/sub/stats.json) | [داشبورد وب](https://reputedsac.github.io/lanthanum/) |
+
+## 📊 آمار آخرین آپدیت (Live Stats)
 
 <!-- STATS:START -->
 - **آخرین آپدیت (Last Updated):** `2026-12-26 17:55 UTC`
@@ -65,34 +94,35 @@
 
 <!-- STATS:END -->
 
-## ⚙️ تنظیمات و منابع
+## ⚙️ داشبورد وب و لینک واحد هوشمند
 
-برای اضافه یا حذف کردن کانال‌های تلگرام و لینک‌های سابسکریپشن، فایل [`sources.json`](sources.json) را ویرایش کنید:
+- **GitHub Pages:** از `Settings → Pages` روی `main` / `/docs` فعالش کن → `https://reputedsac.github.io/lanthanum/`
+- **Cloudflare Workers (تشخیص خودکار کلاینت با `User-Agent`):**
+  ```bash
+  cd worker && npx wrangler deploy
+  ```
+  مرورگر → داشبورد تاریک | Clash / Mihomo → `clash.yaml` | Sing-box → `singbox.json` | سایر کلاینت‌ها → `all_base64.txt`
 
-- `telegram_channels`: آیدی کانال‌های عمومی تلگرام (بدون `@`)
-- `subscription_urls`: لینک‌های مستقیم ساب (Plain یا Base64)
-- `settings.max_configs_to_test`: حداکثر تعداد کانفیگ برای تست در هر اجرا (پیش‌فرض: `400`)
-- `settings.max_latency_ms`: حداکثر پینگ مجاز به میلی‌ثانیه (پیش‌فرض: `2500`)
-- `settings.gemini_test`: فعال/غیرفعال کردن تست Gemini (`true`/`false`)
-- `settings.tag_prefix`: برچسب دلخواه در انتهای نام کانفیگ‌ها
-
-## 🏃 اجرا روی سیستم خودتان
+## 🏃 اجرای لوکال
 
 ```bash
 pip install -r requirements.txt
-
-# اجرای بدون تست اتصال (فقط جمع‌آوری و تفکیک)
-python collector.py --no-test
-
-# اجرای کامل (نیاز به نصب sing-box دارد)
-python collector.py
+python collector.py --no-test   # بدون نیاز به sing-box
+python collector.py             # تست کامل با sing-box
 ```
 
-## 🔧 راه‌اندازی روی GitHub
+## Star History
 
-1. این ریپو را روی گیتهاب خود Push کنید.
-2. از تب **Settings → Actions → General** گزینه **Read and write permissions** را فعال کنید.
-3. از تب **Actions** روی `Update Subscriptions` کلیک کرده و **Run workflow** را بزنید تا اولین خروجی ساخته شود.
-4. از طریق لینک‌های `raw.githubusercontent.com/<USER>/<REPO>/main/sub/...` در کلاینت خود استفاده کنید.
+<a href="https://www.star-history.com/?repos=ReputedSac%2Flanthanum&type=timeline&legend=bottom-right">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=ReputedSac/lanthanum&type=timeline&theme=dark&legend=bottom-right" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=ReputedSac/lanthanum&type=timeline&legend=bottom-right" />
+    <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=ReputedSac/lanthanum&type=timeline&legend=bottom-right" />
+  </picture>
+</a>
 
-> **نکته:** در `sources.json` می‌توانید نام `github_raw_base` و `tag_prefix` را به دلخواه خود تنظیم کنید.
+---
+
+<p align="center">
+  Made with ❤️ by <a href="https://github.com/ReputedSac">ReputedSac</a> • Licensed under <a href="LICENSE">MIT</a>
+</p>
