@@ -1,0 +1,27 @@
+{
+  "updated_at": "2026-12-26 12:52 UTC",
+  "tested": true,
+  "raw_uris_fetched": 10006,
+  "unique_parsed_nodes": 5254,
+  "exported_total": 10,
+  "gemini_total": 9,
+  "protocols": {
+    "vless": 1,
+    "vmess": 7,
+    "ss": 2,
+    "reality": 1
+  },
+  "countries": {
+    "US": 6,
+    "CA": 3,
+    "GB": 1
+  },
+  "fetch": {
+    "telegram_channels": 10,
+    "telegram_ok": 5,
+    "telegram_uris": 244,
+    "subscription_urls": 3,
+    "subscription_ok": 2,
+    "subscription_uris": 9762
+  }
+}

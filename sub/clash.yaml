@@ -1,0 +1,149 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+proxies:
+- name: 🇺🇸 US | 72ms | Gemini | Collector
+  type: vmess
+  server: 67.220.95.3
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  udp: true
+- name: 🇨🇦 CA | 90ms | Gemini | Collector
+  type: vmess
+  server: 134.195.196.211
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  udp: true
+- name: 🇺🇸 US | 100ms | Gemini | Collector
+  type: vmess
+  server: 38.91.107.49
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  udp: true
+- name: 🇨🇦 CA | 103ms | Gemini | Collector
+  type: vmess
+  server: 178.93.212.222
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇨🇦 CA | 104ms | Gemini | Collector
+  type: vmess
+  server: 178.93.212.170
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇺🇸 US | 121ms | Reality | Collector
+  type: vless
+  server: 207.244.243.12
+  port: 443
+  uuid: a33f9fb8-51bb-46d0-8d3a-6b54fdc15943
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 7pnL_m6XftDfRH5Lue-2zI1a0XWg-xcQd5F8m5lqChg
+    short-id: d5f348390b201e86
+- name: 🇺🇸 US | 140ms | Gemini | Collector
+  type: vmess
+  server: 157.254.251.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇺🇸 US | 157ms | Gemini | Collector
+  type: ss
+  server: 185.215.132.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 US | 167ms | Gemini | Collector
+  type: vmess
+  server: 92.113.194.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇬🇧 GB | 242ms | Gemini | Collector
+  type: ss
+  server: 87.82.61.117
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+proxy-groups:
+- name: Proxy
+  type: select
+  proxies:
+  - Auto
+  - 🇺🇸 US | 72ms | Gemini | Collector
+  - 🇨🇦 CA | 90ms | Gemini | Collector
+  - 🇺🇸 US | 100ms | Gemini | Collector
+  - 🇨🇦 CA | 103ms | Gemini | Collector
+  - 🇨🇦 CA | 104ms | Gemini | Collector
+  - 🇺🇸 US | 121ms | Reality | Collector
+  - 🇺🇸 US | 140ms | Gemini | Collector
+  - 🇺🇸 US | 157ms | Gemini | Collector
+  - 🇺🇸 US | 167ms | Gemini | Collector
+  - 🇬🇧 GB | 242ms | Gemini | Collector
+  - DIRECT
+- name: Auto
+  type: url-test
+  proxies:
+  - 🇺🇸 US | 72ms | Gemini | Collector
+  - 🇨🇦 CA | 90ms | Gemini | Collector
+  - 🇺🇸 US | 100ms | Gemini | Collector
+  - 🇨🇦 CA | 103ms | Gemini | Collector
+  - 🇨🇦 CA | 104ms | Gemini | Collector
+  - 🇺🇸 US | 121ms | Reality | Collector
+  - 🇺🇸 US | 140ms | Gemini | Collector
+  - 🇺🇸 US | 157ms | Gemini | Collector
+  - 🇺🇸 US | 167ms | Gemini | Collector
+  - 🇬🇧 GB | 242ms | Gemini | Collector
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 100
+- name: Gemini
+  type: url-test
+  proxies:
+  - 🇺🇸 US | 72ms | Gemini | Collector
+  - 🇨🇦 CA | 90ms | Gemini | Collector
+  - 🇺🇸 US | 100ms | Gemini | Collector
+  - 🇨🇦 CA | 103ms | Gemini | Collector
+  - 🇨🇦 CA | 104ms | Gemini | Collector
+  - 🇺🇸 US | 140ms | Gemini | Collector
+  - 🇺🇸 US | 157ms | Gemini | Collector
+  - 🇺🇸 US | 167ms | Gemini | Collector
+  - 🇬🇧 GB | 242ms | Gemini | Collector
+  url: https://gemini.google.com/app
+  interval: 300
+  tolerance: 150
+rules:
+- GEOIP,PRIVATE,DIRECT,no-resolve
+- DOMAIN-SUFFIX,gemini.google.com,Gemini
+- DOMAIN-SUFFIX,generativelanguage.googleapis.com,Gemini
+- DOMAIN-SUFFIX,aistudio.google.com,Gemini
+- MATCH,Proxy
