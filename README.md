@@ -70,27 +70,27 @@ A fast, automated, and lightweight **V2Ray / Sing-box / Clash** config collector
 ## 📊 آمار آخرین آپدیت (Live Stats)
 
 <!-- STATS:START -->
-- **آخرین آپدیت (Last Updated):** `2026-12-26 19:46 UTC`
+- **آخرین آپدیت (Last Updated):** `2026-12-26 21:10 UTC`
 - **تعداد کل کانفیگ‌های سالم:** `10`
-- **کانفیگ‌های سازگار با Gemini:** `10`
+- **کانفیگ‌های سازگار با Gemini:** `7`
 - **تست اتصال (Sing-box):** `فعال`
 
 | پروتکل | تعداد | لینک ساده | لینک Base64 |
 | :--- | :---: | :--- | :--- |
-| `vless` | 8 | [txt](sub/protocols/vless.txt) | [base64](sub/protocols/vless_base64.txt) |
-| `trojan` | 1 | [txt](sub/protocols/trojan.txt) | [base64](sub/protocols/trojan_base64.txt) |
-| `hysteria2` | 1 | [txt](sub/protocols/hysteria2.txt) | [base64](sub/protocols/hysteria2_base64.txt) |
+| `vless` | 7 | [txt](sub/protocols/vless.txt) | [base64](sub/protocols/vless_base64.txt) |
+| `hysteria2` | 3 | [txt](sub/protocols/hysteria2.txt) | [base64](sub/protocols/hysteria2_base64.txt) |
 | `reality` | 4 | [txt](sub/protocols/reality.txt) | [base64](sub/protocols/reality_base64.txt) |
 
 | کشور | تعداد | لینک ساده | لینک Base64 |
 | :--- | :---: | :--- | :--- |
-| 🇩🇪 Germany (`DE`) | 2 | [txt](sub/countries/DE.txt) | [base64](sub/countries/DE_base64.txt) |
-| 🇳🇱 Netherlands (`NL`) | 2 | [txt](sub/countries/NL.txt) | [base64](sub/countries/NL_base64.txt) |
+| 🇮🇪 Ireland (`IE`) | 2 | [txt](sub/countries/IE.txt) | [base64](sub/countries/IE_base64.txt) |
 | 🇺🇸 United States (`US`) | 2 | [txt](sub/countries/US.txt) | [base64](sub/countries/US_base64.txt) |
-| 🇨🇦 Canada (`CA`) | 1 | [txt](sub/countries/CA.txt) | [base64](sub/countries/CA_base64.txt) |
-| 🇬🇧 United Kingdom (`GB`) | 1 | [txt](sub/countries/GB.txt) | [base64](sub/countries/GB_base64.txt) |
-| 🇮🇪 Ireland (`IE`) | 1 | [txt](sub/countries/IE.txt) | [base64](sub/countries/IE_base64.txt) |
-| 🇸🇬 Singapore (`SG`) | 1 | [txt](sub/countries/SG.txt) | [base64](sub/countries/SG_base64.txt) |
+| 🇦🇹 Austria (`AT`) | 1 | [txt](sub/countries/AT.txt) | [base64](sub/countries/AT_base64.txt) |
+| 🇫🇷 France (`FR`) | 1 | [txt](sub/countries/FR.txt) | [base64](sub/countries/FR_base64.txt) |
+| 🇯🇵 Japan (`JP`) | 1 | [txt](sub/countries/JP.txt) | [base64](sub/countries/JP_base64.txt) |
+| 🇰🇷 South Korea (`KR`) | 1 | [txt](sub/countries/KR.txt) | [base64](sub/countries/KR_base64.txt) |
+| 🇳🇱 Netherlands (`NL`) | 1 | [txt](sub/countries/NL.txt) | [base64](sub/countries/NL_base64.txt) |
+| 🇹🇼 Taiwan (`TW`) | 1 | [txt](sub/countries/TW.txt) | [base64](sub/countries/TW_base64.txt) |
 
 <!-- STATS:END -->
 

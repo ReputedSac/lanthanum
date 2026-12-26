@@ -1,2 +1,0 @@
-vless://b28b961d-a230-4259-918d-57230f1a74eb@45.13.226.225:443?encryption=none&flow=xtls-rprx-vision&fp=&pbk=0Ja5mPh9DFuigzQVeCBS-IXirEU4SrK6Q5IL0zhkJTE&security=reality&sid=ddb51529ec3fe73a&sni=www.ubuntu.com&type=tcp#%F0%9F%87%A9%F0%9F%87%AA%20DE%20%7C%20603ms%20%7C%20Gemini%20%7C%20Reality%20%7C%20lanthanum
-hysteria2://vpnjEY@179.61.138.145:36264?sni=de2.jey.cc.cd&insecure=1&obfs=salamander&obfs-password=Telegram@vpnjey#%F0%9F%87%A9%F0%9F%87%AA%20DE%20%7C%20636ms%20%7C%20Gemini%20%7C%20lanthanum
