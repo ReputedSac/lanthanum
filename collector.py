@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import random
 import sys
 from pathlib import Path
 
@@ -80,8 +81,11 @@ def main() -> int:
     if not args.no_test:
         binary = find_singbox_binary()
         if binary:
-            max_to_test = args.max_test or int(settings.get("max_configs_to_test", 400))
-            candidates = nodes[:max_to_test] if max_to_test > 0 else nodes
+            max_to_test = args.max_test or int(settings.get("max_configs_to_test", 600))
+            candidates = list(nodes)
+            random.shuffle(candidates)
+            if max_to_test > 0:
+                candidates = candidates[:max_to_test]
             gemini_enabled = bool(settings.get("gemini_test", True)) and not args.no_gemini
             print(
                 f"[collector] Testing {len(candidates)} nodes with {binary} "
