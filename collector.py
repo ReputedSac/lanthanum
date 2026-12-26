@@ -127,12 +127,14 @@ def main() -> int:
 
     max_export = int(settings.get("max_export_servers", 10))
     max_per_country = int(settings.get("max_per_country", 2))
+    max_per_protocol = int(settings.get("max_per_protocol", 4))
     yt_adfree_countries = settings.get("youtube_adfree_countries", list(DEFAULT_YT_ADFREE_COUNTRIES))
     selected_nodes = select_top_nodes(
         nodes,
         max_servers=max_export,
         youtube_adfree_countries=yt_adfree_countries,
         max_per_country=max_per_country,
+        max_per_protocol=max_per_protocol,
         iran_friendly_only=iran_friendly_only,
     )
     print(f"[collector] Selected top {len(selected_nodes)} servers (limit={max_export})")

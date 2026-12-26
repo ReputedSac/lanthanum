@@ -35,11 +35,23 @@ TLS_TRANSPORTS = {"ws", "grpc", "httpupgrade", "h2", "http"}
 
 
 def is_iran_friendly(node: dict[str, Any]) -> bool:
-    """Return True if the node uses TLS/Reality/QUIC encryption instead of raw SS or plaintext TCP."""
+    """Return True if the node uses clean TLS/Reality/QUIC encryption compatible with clients."""
     proto = (node.get("protocol") or "").lower()
     sec = (node.get("security") or "none").lower()
+    net = (node.get("network") or "tcp").lower()
+    sni = (node.get("sni") or "").lower()
+
+    # Drop obvious troll/broken SNIs or incompatible Reality combos
+    if any(bad in sni for bad in ("fuck.", "shit.", "localhost", "127.0.0.1")):
+        return False
+    if proto == "vless" and node.get("is_reality"):
+        if net == "raw":
+            return False
+        if "h3" in [a.lower() for a in (node.get("alpn") or [])] and net == "tcp":
+            return False
+        return True
     if proto == "vless":
-        return bool(node.get("is_reality")) or sec in ("tls", "reality")
+        return sec in ("tls", "reality")
     if proto in ("hysteria2", "tuic", "trojan"):
         return True
     if proto == "vmess":
@@ -93,11 +105,23 @@ def credential_key(node: dict[str, Any]) -> str | None:
     return None
 
 
+def _protocol_bucket(node: dict[str, Any]) -> str:
+    proto = (node.get("protocol") or "").lower()
+    if proto == "vless" and node.get("is_reality"):
+        return "vless-reality"
+    if proto == "vless":
+        return "vless-tls"
+    if proto == "vmess":
+        return "vmess-tls"
+    return proto
+
+
 def select_top_nodes(
     nodes: list[dict[str, Any]],
     max_servers: int = 10,
     youtube_adfree_countries: list[str] | tuple[str, ...] = DEFAULT_YT_ADFREE_COUNTRIES,
     max_per_country: int = 2,
+    max_per_protocol: int = 4,
     iran_friendly_only: bool = True,
 ) -> list[dict[str, Any]]:
     """Select at most `max_servers` diverse, non-cloned nodes, reserving 1 slot for YT Ad-Free."""
@@ -122,6 +146,7 @@ def select_top_nodes(
     reserved_idx: int | None = None
     selected: list[dict[str, Any]] = []
     country_counts: dict[str, int] = defaultdict(int)
+    proto_counts: dict[str, int] = defaultdict(int)
     seen_creds: set[str] = set()
 
     if adfree_candidates:
@@ -137,6 +162,7 @@ def select_top_nodes(
         yt_copy["youtube_adfree"] = True
         selected.append(yt_copy)
         country_counts[(yt_copy.get("country") or "XX").upper()] += 1
+        proto_counts[_protocol_bucket(yt_copy)] += 1
         ck = credential_key(yt_copy)
         if ck:
             seen_creds.add(ck)
@@ -146,23 +172,46 @@ def select_top_nodes(
     remaining.sort(key=lambda item: sort_key(item[1]))
 
     picked_indices: set[int] = set()
-    # Pass 1: diversify countries AND skip cloned credentials
+    # Pass 1: diversify BOTH countries and protocols, and skip cloned credentials
     for idx, node in remaining:
         if len(selected) >= limit:
             break
         cc = (node.get("country") or "XX").upper()
+        bucket = _protocol_bucket(node)
         if country_counts[cc] >= max(1, max_per_country):
+            continue
+        if proto_counts[bucket] >= max(1, max_per_protocol):
             continue
         ck = credential_key(node)
         if ck and ck in seen_creds:
             continue
         selected.append(dict(node))
         country_counts[cc] += 1
+        proto_counts[bucket] += 1
         if ck:
             seen_creds.add(ck)
         picked_indices.add(idx)
 
-    # Pass 2: fill leftover slots ignoring country cap (still skip cloned credentials)
+    # Pass 2: relax protocol cap (keep country cap + clone dedup)
+    if len(selected) < limit:
+        for idx, node in remaining:
+            if len(selected) >= limit:
+                break
+            if idx in picked_indices:
+                continue
+            cc = (node.get("country") or "XX").upper()
+            if country_counts[cc] >= max(1, max_per_country):
+                continue
+            ck = credential_key(node)
+            if ck and ck in seen_creds:
+                continue
+            selected.append(dict(node))
+            country_counts[cc] += 1
+            if ck:
+                seen_creds.add(ck)
+            picked_indices.add(idx)
+
+    # Pass 3: fill leftover slots ignoring country cap (still skip cloned credentials)
     if len(selected) < limit:
         for idx, node in remaining:
             if len(selected) >= limit:
@@ -177,7 +226,7 @@ def select_top_nodes(
                 seen_creds.add(ck)
             picked_indices.add(idx)
 
-    # Pass 3: absolute fallback if still under limit
+    # Pass 4: absolute fallback if still under limit
     if len(selected) < limit:
         for idx, node in remaining:
             if len(selected) >= limit:
