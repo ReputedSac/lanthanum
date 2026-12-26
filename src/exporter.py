@@ -31,6 +31,66 @@ def _write_sub_pair(base_path: Path, uris: list[str]) -> None:
 
 
 DEFAULT_YT_ADFREE_COUNTRIES = ("AL", "MD", "MM", "KH", "RU")
+TLS_TRANSPORTS = {"ws", "grpc", "httpupgrade", "h2", "http"}
+
+
+def is_iran_friendly(node: dict[str, Any]) -> bool:
+    """Return True if the node uses TLS/Reality/QUIC encryption instead of raw SS or plaintext TCP."""
+    proto = (node.get("protocol") or "").lower()
+    sec = (node.get("security") or "none").lower()
+    if proto == "vless":
+        return bool(node.get("is_reality")) or sec in ("tls", "reality")
+    if proto in ("hysteria2", "tuic", "trojan"):
+        return True
+    if proto == "vmess":
+        return sec == "tls"
+    if proto == "wireguard":
+        return True
+    # Raw Shadowsocks (ss) without TLS/plugin is rapidly dropped by DPI
+    return False
+
+
+def protocol_priority(node: dict[str, Any]) -> int:
+    """Lower rank = stronger censorship resistance and better real-world reliability."""
+    proto = (node.get("protocol") or "").lower()
+    sec = (node.get("security") or "none").lower()
+    net = (node.get("network") or "tcp").lower()
+    if proto == "vless" and node.get("is_reality"):
+        return 0
+    if proto in ("hysteria2", "tuic"):
+        return 1
+    if proto == "vless" and sec == "tls" and net in TLS_TRANSPORTS:
+        return 2
+    if proto == "trojan":
+        return 3
+    if proto == "vmess" and sec == "tls" and net in TLS_TRANSPORTS:
+        return 4
+    if proto == "vless" and sec == "tls":
+        return 5
+    if proto == "vmess" and sec == "tls":
+        return 6
+    if proto == "wireguard":
+        return 7
+    return 9
+
+
+def credential_key(node: dict[str, Any]) -> str | None:
+    """Return a shared-credential signature to prevent exporting cloned servers with the same UUID/password."""
+    proto = (node.get("protocol") or "").lower()
+    if proto == "vless":
+        ident = (node.get("uuid") or "").strip().lower()
+        pbk = (node.get("pbk") or "").strip()
+        return f"vless:{ident}:{pbk}" if ident else None
+    if proto in ("vmess", "tuic"):
+        ident = (node.get("uuid") or "").strip().lower()
+        return f"{proto}:{ident}" if ident else None
+    if proto in ("trojan", "hysteria2", "ss"):
+        pwd = (node.get("password") or "").strip()
+        return f"{proto}:{pwd}" if pwd else None
+    if proto == "wireguard":
+        pk = (node.get("private_key") or "").strip()
+        return f"wg:{pk}" if pk else None
+    return None
 
 
 def select_top_nodes(
@@ -38,28 +98,37 @@ def select_top_nodes(
     max_servers: int = 10,
     youtube_adfree_countries: list[str] | tuple[str, ...] = DEFAULT_YT_ADFREE_COUNTRIES,
     max_per_country: int = 2,
+    iran_friendly_only: bool = True,
 ) -> list[dict[str, Any]]:
-    """Select at most `max_servers` diverse nodes, reserving 1 slot for a YouTube ad-free country."""
+    """Select at most `max_servers` diverse, non-cloned nodes, reserving 1 slot for YT Ad-Free."""
     if not nodes:
         return []
+    pool = [n for n in nodes if is_iran_friendly(n)] if iran_friendly_only else list(nodes)
+    if not pool:
+        pool = list(nodes)
+
     limit = max(1, int(max_servers))
     adfree_priority = [c.upper() for c in youtube_adfree_countries if c]
     priority_rank = {cc: idx for idx, cc in enumerate(adfree_priority)}
 
-    # Find best candidate for YouTube ad-free (country priority, then lowest latency)
+    sort_key = lambda n: (protocol_priority(n), n.get("latency_ms", 999999))
+
+    # Find best candidate for YouTube ad-free (country priority, protocol priority, lowest latency)
     adfree_candidates = [
         (idx, node)
-        for idx, node in enumerate(nodes)
+        for idx, node in enumerate(pool)
         if (node.get("country") or "").upper() in priority_rank
     ]
     reserved_idx: int | None = None
     selected: list[dict[str, Any]] = []
     country_counts: dict[str, int] = defaultdict(int)
+    seen_creds: set[str] = set()
 
     if adfree_candidates:
         adfree_candidates.sort(
             key=lambda item: (
                 priority_rank[(item[1].get("country") or "").upper()],
+                protocol_priority(item[1]),
                 item[1].get("latency_ms", 999999),
             )
         )
@@ -67,28 +136,48 @@ def select_top_nodes(
         yt_copy = dict(best_yt)
         yt_copy["youtube_adfree"] = True
         selected.append(yt_copy)
-        cc = (yt_copy.get("country") or "XX").upper()
-        country_counts[cc] += 1
+        country_counts[(yt_copy.get("country") or "XX").upper()] += 1
+        ck = credential_key(yt_copy)
+        if ck:
+            seen_creds.add(ck)
 
-    # Remaining nodes sorted by fastest latency first
-    remaining = [
-        (idx, node) for idx, node in enumerate(nodes) if idx != reserved_idx
-    ]
-    remaining.sort(key=lambda item: item[1].get("latency_ms", 999999))
+    # Remaining nodes sorted by protocol priority, then fastest latency
+    remaining = [(idx, node) for idx, node in enumerate(pool) if idx != reserved_idx]
+    remaining.sort(key=lambda item: sort_key(item[1]))
 
     picked_indices: set[int] = set()
-    # Pass 1: diversify countries (at most `max_per_country` per country so US doesn't dominate)
+    # Pass 1: diversify countries AND skip cloned credentials
     for idx, node in remaining:
         if len(selected) >= limit:
             break
         cc = (node.get("country") or "XX").upper()
         if country_counts[cc] >= max(1, max_per_country):
             continue
+        ck = credential_key(node)
+        if ck and ck in seen_creds:
+            continue
         selected.append(dict(node))
         country_counts[cc] += 1
+        if ck:
+            seen_creds.add(ck)
         picked_indices.add(idx)
 
-    # Pass 2: fill any leftover slots with the fastest remaining nodes
+    # Pass 2: fill leftover slots ignoring country cap (still skip cloned credentials)
+    if len(selected) < limit:
+        for idx, node in remaining:
+            if len(selected) >= limit:
+                break
+            if idx in picked_indices:
+                continue
+            ck = credential_key(node)
+            if ck and ck in seen_creds:
+                continue
+            selected.append(dict(node))
+            if ck:
+                seen_creds.add(ck)
+            picked_indices.add(idx)
+
+    # Pass 3: absolute fallback if still under limit
     if len(selected) < limit:
         for idx, node in remaining:
             if len(selected) >= limit:
@@ -97,7 +186,13 @@ def select_top_nodes(
                 continue
             selected.append(dict(node))
 
-    selected.sort(key=lambda n: (not bool(n.get("youtube_adfree")), n.get("latency_ms", 999999)))
+    selected.sort(
+        key=lambda n: (
+            not bool(n.get("youtube_adfree")),
+            protocol_priority(n),
+            n.get("latency_ms", 999999),
+        )
+    )
     return selected
 
 

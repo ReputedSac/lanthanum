@@ -200,7 +200,9 @@
     "https://raw.githubusercontent.com/miladtahanian/V2RayCFGDumper/refs/heads/main/sub.txt",
     "https://raw.githubusercontent.com/ts-sf/fly/main/v2",
     "https://raw.githubusercontent.com/MrPooyaX/VpnsFucking/main/BeVpn.txt",
-    "https://raw.githubusercontent.com/ircfspace/warpsub/main/export/warp"
+    "https://raw.githubusercontent.com/ircfspace/warpsub/main/export/warp",
+    "https://raw.githubusercontent.com/MahanKenway/Freedom-V2Ray/main/configs/mix.txt",
+    "https://raw.githubusercontent.com/iboxz/free-v2ray-collector/main/main/mix.txt"
   ],
   "settings": {
     "max_pages_per_channel": 1,
@@ -208,6 +210,7 @@
     "max_configs_to_test": 600,
     "max_export_servers": 10,
     "max_per_country": 2,
+    "iran_friendly_only": true,
     "youtube_adfree_countries": ["AL", "MD", "MM", "KH", "RU"],
     "test_batch_size": 50,
     "test_timeout": 6,

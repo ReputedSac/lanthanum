@@ -11,7 +11,7 @@ from pathlib import Path
 import yaml
 
 from src.clash_converter import build_clash_yaml
-from src.exporter import export_all, select_top_nodes, update_readme_stats
+from src.exporter import export_all, is_iran_friendly, select_top_nodes, update_readme_stats
 from src.fetcher import extract_uris
 from src.flags import country_code_to_flag
 from src.parser import parse_and_deduplicate, parse_uri, with_remark
@@ -139,30 +139,78 @@ class CollectorTests(unittest.TestCase):
 
     def test_select_top_nodes_cap_and_yt_adfree(self) -> None:
         nodes = [
-            {"protocol": "vless", "host": f"us{i}.example.com", "port": 443, "country": "US", "latency_ms": 20 + i}
+            {
+                "protocol": "vless",
+                "host": f"us{i}.example.com",
+                "port": 443,
+                "uuid": f"us-uuid-{i}",
+                "security": "reality",
+                "is_reality": True,
+                "pbk": f"pbk-{i}",
+                "country": "US",
+                "latency_ms": 20 + i,
+            }
             for i in range(15)
         ]
         nodes.extend(
-            {"protocol": "vless", "host": f"de{i}.example.com", "port": 443, "country": "DE", "latency_ms": 150 + i}
+            {
+                "protocol": "vless",
+                "host": f"de{i}.example.com",
+                "port": 443,
+                "uuid": f"de-uuid-{i}",
+                "security": "tls",
+                "network": "ws",
+                "country": "DE",
+                "latency_ms": 150 + i,
+            }
             for i in range(5)
         )
         nodes.extend(
-            {"protocol": "vless", "host": f"nl{i}.example.com", "port": 443, "country": "NL", "latency_ms": 180 + i}
+            {
+                "protocol": "vmess",
+                "host": f"nl{i}.example.com",
+                "port": 443,
+                "uuid": "shared-clone-uuid",
+                "security": "tls",
+                "network": "ws",
+                "country": "NL",
+                "latency_ms": 180 + i,
+            }
             for i in range(5)
         )
+        # Raw SS and plaintext VMess should be filtered out
+        nodes.append({"protocol": "ss", "host": "rawss.example.com", "port": 8388, "password": "p", "country": "FR", "latency_ms": 10})
+        nodes.append({"protocol": "vmess", "host": "notls.example.com", "port": 80, "uuid": "u", "security": "none", "country": "GB", "latency_ms": 12})
         nodes.append(
-            {"protocol": "vless", "host": "al.example.com", "port": 443, "country": "AL", "latency_ms": 400}
+            {
+                "protocol": "vless",
+                "host": "al.example.com",
+                "port": 443,
+                "uuid": "al-uuid-1",
+                "security": "tls",
+                "network": "ws",
+                "country": "AL",
+                "latency_ms": 400,
+            }
         )
+        self.assertFalse(is_iran_friendly(nodes[-3]))  # raw ss
+        self.assertFalse(is_iran_friendly(nodes[-2]))  # vmess without tls
         selected = select_top_nodes(
-            nodes, max_servers=10, youtube_adfree_countries=["AL", "MD"], max_per_country=2
+            nodes,
+            max_servers=10,
+            youtube_adfree_countries=["AL", "MD"],
+            max_per_country=2,
+            iran_friendly_only=True,
         )
         self.assertEqual(len(selected), 10)
         yt_nodes = [n for n in selected if n.get("youtube_adfree")]
         self.assertEqual(len(yt_nodes), 1)
         self.assertEqual(yt_nodes[0]["country"], "AL")
-        # Pass 1 picks 1 AL + 2 US + 2 DE + 2 NL = 7, Pass 2 fills remaining 3 with fastest (US)
-        countries = {n["country"] for n in selected}
-        self.assertEqual(countries, {"AL", "US", "DE", "NL"})
+        # Pass 1 skips cloned NL nodes after the first one
+        nl_nodes = [n for n in selected if n["country"] == "NL"]
+        self.assertEqual(len(nl_nodes), 1)
+        # No raw SS or plaintext VMess exported
+        self.assertTrue(all(is_iran_friendly(n) for n in selected))
 
     def test_helpers(self) -> None:
         self.assertEqual(country_code_to_flag("US"), "🇺🇸")

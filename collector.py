@@ -9,7 +9,13 @@ import random
 import sys
 from pathlib import Path
 
-from src.exporter import DEFAULT_YT_ADFREE_COUNTRIES, export_all, select_top_nodes, update_readme_stats
+from src.exporter import (
+    DEFAULT_YT_ADFREE_COUNTRIES,
+    export_all,
+    is_iran_friendly,
+    select_top_nodes,
+    update_readme_stats,
+)
 from src.fetcher import fetch_all_sources
 from src.parser import parse_and_deduplicate
 from src.tester import find_singbox_binary, test_nodes
@@ -77,6 +83,16 @@ def main() -> int:
     dedup_count = len(nodes)
     print(f"[collector] Valid unique nodes after deduplication: {dedup_count}")
 
+    iran_friendly_only = bool(settings.get("iran_friendly_only", True))
+    if iran_friendly_only:
+        filtered = [n for n in nodes if is_iran_friendly(n)]
+        print(
+            f"[collector] Iran-friendly filter (drop raw SS & non-TLS): "
+            f"{len(filtered)}/{dedup_count} kept"
+        )
+        if filtered:
+            nodes = filtered
+
     tested = False
     if not args.no_test:
         binary = find_singbox_binary()
@@ -117,6 +133,7 @@ def main() -> int:
         max_servers=max_export,
         youtube_adfree_countries=yt_adfree_countries,
         max_per_country=max_per_country,
+        iran_friendly_only=iran_friendly_only,
     )
     print(f"[collector] Selected top {len(selected_nodes)} servers (limit={max_export})")
 
