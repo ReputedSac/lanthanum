@@ -95,8 +95,8 @@ class CollectorTests(unittest.TestCase):
             n["gemini_ok"] = idx % 2 == 0
 
         sb_cfg = build_singbox_client_config(nodes)
-        # selector + urltest + 7 nodes + direct + block = 11
-        self.assertEqual(len(sb_cfg["outbounds"]), 11)
+        # selector + urltest + 7 nodes + direct = 10
+        self.assertEqual(len(sb_cfg["outbounds"]), 10)
 
         clash_yaml = build_clash_yaml(nodes)
         parsed = yaml.safe_load(clash_yaml)

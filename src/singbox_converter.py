@@ -227,8 +227,8 @@ def build_singbox_client_config(nodes: list[dict[str, Any]]) -> dict[str, Any]:
         "log": {"level": "info", "timestamp": True},
         "dns": {
             "servers": [
-                {"tag": "remote", "address": "https://1.1.1.1/dns-query", "detour": "proxy"},
-                {"tag": "local", "address": "local", "detour": "direct"},
+                {"tag": "remote", "type": "https", "server": "1.1.1.1", "detour": "proxy"},
+                {"tag": "local", "type": "local"},
             ],
             "strategy": "prefer_ipv4",
         },
@@ -238,19 +238,19 @@ def build_singbox_client_config(nodes: list[dict[str, Any]]) -> dict[str, Any]:
                 "tag": "mixed-in",
                 "listen": "127.0.0.1",
                 "listen_port": 2080,
-                "sniff": True,
             }
         ],
         "outbounds": [
             *header_outbounds,
             *outbounds,
             {"type": "direct", "tag": "direct"},
-            {"type": "block", "tag": "block"},
         ],
         "route": {
             "final": "proxy",
+            "default_domain_resolver": "local",
             "rules": [
-                {"protocol": "dns", "outbound": "direct"},
+                {"action": "sniff"},
+                {"protocol": "dns", "action": "hijack-dns"},
                 {"ip_is_private": True, "outbound": "direct"},
             ],
         },
