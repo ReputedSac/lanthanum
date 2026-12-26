@@ -37,8 +37,9 @@ def select_top_nodes(
     nodes: list[dict[str, Any]],
     max_servers: int = 10,
     youtube_adfree_countries: list[str] | tuple[str, ...] = DEFAULT_YT_ADFREE_COUNTRIES,
+    max_per_country: int = 2,
 ) -> list[dict[str, Any]]:
-    """Select at most `max_servers` nodes, reserving 1 slot for a YouTube ad-free country."""
+    """Select at most `max_servers` diverse nodes, reserving 1 slot for a YouTube ad-free country."""
     if not nodes:
         return []
     limit = max(1, int(max_servers))
@@ -53,6 +54,7 @@ def select_top_nodes(
     ]
     reserved_idx: int | None = None
     selected: list[dict[str, Any]] = []
+    country_counts: dict[str, int] = defaultdict(int)
 
     if adfree_candidates:
         adfree_candidates.sort(
@@ -65,16 +67,35 @@ def select_top_nodes(
         yt_copy = dict(best_yt)
         yt_copy["youtube_adfree"] = True
         selected.append(yt_copy)
+        cc = (yt_copy.get("country") or "XX").upper()
+        country_counts[cc] += 1
 
-    # Fill remaining slots with fastest remaining nodes
+    # Remaining nodes sorted by fastest latency first
     remaining = [
-        node for idx, node in enumerate(nodes) if idx != reserved_idx
+        (idx, node) for idx, node in enumerate(nodes) if idx != reserved_idx
     ]
-    remaining.sort(key=lambda n: n.get("latency_ms", 999999))
-    for node in remaining:
+    remaining.sort(key=lambda item: item[1].get("latency_ms", 999999))
+
+    picked_indices: set[int] = set()
+    # Pass 1: diversify countries (at most `max_per_country` per country so US doesn't dominate)
+    for idx, node in remaining:
         if len(selected) >= limit:
             break
+        cc = (node.get("country") or "XX").upper()
+        if country_counts[cc] >= max(1, max_per_country):
+            continue
         selected.append(dict(node))
+        country_counts[cc] += 1
+        picked_indices.add(idx)
+
+    # Pass 2: fill any leftover slots with the fastest remaining nodes
+    if len(selected) < limit:
+        for idx, node in remaining:
+            if len(selected) >= limit:
+                break
+            if idx in picked_indices:
+                continue
+            selected.append(dict(node))
 
     selected.sort(key=lambda n: (not bool(n.get("youtube_adfree")), n.get("latency_ms", 999999)))
     return selected

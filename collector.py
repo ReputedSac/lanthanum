@@ -110,11 +110,13 @@ def main() -> int:
             print("[collector] WARNING: sing-box not found; exporting untested nodes.")
 
     max_export = int(settings.get("max_export_servers", 10))
+    max_per_country = int(settings.get("max_per_country", 2))
     yt_adfree_countries = settings.get("youtube_adfree_countries", list(DEFAULT_YT_ADFREE_COUNTRIES))
     selected_nodes = select_top_nodes(
         nodes,
         max_servers=max_export,
         youtube_adfree_countries=yt_adfree_countries,
+        max_per_country=max_per_country,
     )
     print(f"[collector] Selected top {len(selected_nodes)} servers (limit={max_export})")
 

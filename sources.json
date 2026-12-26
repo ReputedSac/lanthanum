@@ -207,6 +207,7 @@
     "fetch_timeout": 15,
     "max_configs_to_test": 600,
     "max_export_servers": 10,
+    "max_per_country": 2,
     "youtube_adfree_countries": ["AL", "MD", "MM", "KH", "RU"],
     "test_batch_size": 50,
     "test_timeout": 6,

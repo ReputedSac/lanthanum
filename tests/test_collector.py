@@ -139,18 +139,30 @@ class CollectorTests(unittest.TestCase):
 
     def test_select_top_nodes_cap_and_yt_adfree(self) -> None:
         nodes = [
-            {"protocol": "vless", "host": f"h{i}.example.com", "port": 443, "country": "DE", "latency_ms": 50 + i * 5}
-            for i in range(25)
+            {"protocol": "vless", "host": f"us{i}.example.com", "port": 443, "country": "US", "latency_ms": 20 + i}
+            for i in range(15)
         ]
-        # Add a slower Albania node (should still be reserved in the top 10 as YT-AdFree)
+        nodes.extend(
+            {"protocol": "vless", "host": f"de{i}.example.com", "port": 443, "country": "DE", "latency_ms": 150 + i}
+            for i in range(5)
+        )
+        nodes.extend(
+            {"protocol": "vless", "host": f"nl{i}.example.com", "port": 443, "country": "NL", "latency_ms": 180 + i}
+            for i in range(5)
+        )
         nodes.append(
             {"protocol": "vless", "host": "al.example.com", "port": 443, "country": "AL", "latency_ms": 400}
         )
-        selected = select_top_nodes(nodes, max_servers=10, youtube_adfree_countries=["AL", "MD"])
+        selected = select_top_nodes(
+            nodes, max_servers=10, youtube_adfree_countries=["AL", "MD"], max_per_country=2
+        )
         self.assertEqual(len(selected), 10)
         yt_nodes = [n for n in selected if n.get("youtube_adfree")]
         self.assertEqual(len(yt_nodes), 1)
         self.assertEqual(yt_nodes[0]["country"], "AL")
+        # Pass 1 picks 1 AL + 2 US + 2 DE + 2 NL = 7, Pass 2 fills remaining 3 with fastest (US)
+        countries = {n["country"] for n in selected}
+        self.assertEqual(countries, {"AL", "US", "DE", "NL"})
 
     def test_helpers(self) -> None:
         self.assertEqual(country_code_to_flag("US"), "🇺🇸")

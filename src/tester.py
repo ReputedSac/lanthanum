@@ -232,41 +232,55 @@ def _test_batch(
 
     proc: subprocess.Popen[bytes] | None = None
     working: list[dict[str, Any]] = []
+    config_failed = False
     try:
-        proc = subprocess.Popen(
-            [singbox_bin, "run", "-c", config_path],
+        # Fast pre-flight check so a single malformed outbound doesn't kill the whole batch
+        check = subprocess.run(
+            [singbox_bin, "check", "-c", config_path],
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
+            timeout=10,
         )
-        # Wait for the first inbound port to come up (or process exit on bad config)
-        if not _wait_for_port(entries[0][1], timeout=4.0):
-            if proc.poll() is not None:
-                return []
-        time.sleep(0.25)
+        if check.returncode != 0:
+            config_failed = True
+        else:
+            proc = subprocess.Popen(
+                [singbox_bin, "run", "-c", config_path],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            # Wait for the first inbound port to come up (or process exit on bad config)
+            if not _wait_for_port(entries[0][1], timeout=4.0):
+                if proc.poll() is not None:
+                    config_failed = True
+            if not config_failed:
+                time.sleep(0.25)
 
-        with ThreadPoolExecutor(max_workers=max(1, min(workers, len(entries)))) as pool:
-            future_map = {
-                pool.submit(
-                    _probe_single_node,
-                    port,
-                    country_check_url,
-                    gemini_test,
-                    gemini_url,
-                    timeout,
-                    max_latency_ms,
-                ): node
-                for node, port, _ in entries
-            }
-            for fut in as_completed(future_map):
-                node = future_map[fut]
-                try:
-                    result = fut.result()
-                except Exception:
-                    continue
-                if result:
-                    enriched = dict(node)
-                    enriched.update(result)
-                    working.append(enriched)
+                with ThreadPoolExecutor(max_workers=max(1, min(workers, len(entries)))) as pool:
+                    future_map = {
+                        pool.submit(
+                            _probe_single_node,
+                            port,
+                            country_check_url,
+                            gemini_test,
+                            gemini_url,
+                            timeout,
+                            max_latency_ms,
+                        ): node
+                        for node, port, _ in entries
+                    }
+                    for fut in as_completed(future_map):
+                        node = future_map[fut]
+                        try:
+                            result = fut.result()
+                        except Exception:
+                            continue
+                        if result:
+                            enriched = dict(node)
+                            enriched.update(result)
+                            working.append(enriched)
+    except subprocess.TimeoutExpired:
+        config_failed = True
     finally:
         if proc and proc.poll() is None:
             proc.terminate()
@@ -278,6 +292,19 @@ def _test_batch(
             os.unlink(config_path)
         except OSError:
             pass
+
+    if config_failed:
+        # Bisect the batch to isolate and skip only the invalid outbound(s)
+        if len(batch) <= 1:
+            return []
+        mid = len(batch) // 2
+        left = _test_batch(
+            singbox_bin, batch[:mid], country_check_url, gemini_test, gemini_url, timeout, max_latency_ms, workers
+        )
+        right = _test_batch(
+            singbox_bin, batch[mid:], country_check_url, gemini_test, gemini_url, timeout, max_latency_ms, workers
+        )
+        return left + right
 
     return working
 
