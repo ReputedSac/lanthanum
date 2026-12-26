@@ -33,15 +33,15 @@
       "tag": "proxy",
       "outbounds": [
         "auto",
-        "🇺🇸 US | 72ms | Gemini | Collector",
-        "🇨🇦 CA | 90ms | Gemini | Collector",
-        "🇺🇸 US | 100ms | Gemini | Collector",
-        "🇨🇦 CA | 103ms | Gemini | Collector",
-        "🇨🇦 CA | 104ms | Gemini | Collector",
-        "🇺🇸 US | 140ms | Gemini | Collector",
-        "🇺🇸 US | 157ms | Gemini | Collector",
-        "🇺🇸 US | 167ms | Gemini | Collector",
-        "🇬🇧 GB | 242ms | Gemini | Collector",
+        "🇺🇸 US | 138ms | Gemini | Reality | Collector",
+        "🇺🇸 US | 159ms | Gemini | Collector",
+        "🇺🇸 US | 194ms | Gemini | Collector",
+        "🇨🇦 CA | 198ms | Gemini | Collector",
+        "🇺🇸 US | 203ms | Gemini | Collector",
+        "🇺🇸 US | 207ms | Gemini | Collector",
+        "🇺🇸 US | 209ms | Gemini | Collector",
+        "🇺🇸 US | 242ms | Gemini | Collector",
+        "🇨🇦 CA | 249ms | Gemini | Collector",
         "direct"
       ]
     },
@@ -49,97 +49,52 @@
       "type": "urltest",
       "tag": "auto",
       "outbounds": [
-        "🇺🇸 US | 72ms | Gemini | Collector",
-        "🇨🇦 CA | 90ms | Gemini | Collector",
-        "🇺🇸 US | 100ms | Gemini | Collector",
-        "🇨🇦 CA | 103ms | Gemini | Collector",
-        "🇨🇦 CA | 104ms | Gemini | Collector",
-        "🇺🇸 US | 140ms | Gemini | Collector",
-        "🇺🇸 US | 157ms | Gemini | Collector",
-        "🇺🇸 US | 167ms | Gemini | Collector",
-        "🇬🇧 GB | 242ms | Gemini | Collector"
+        "🇺🇸 US | 138ms | Gemini | Reality | Collector",
+        "🇺🇸 US | 159ms | Gemini | Collector",
+        "🇺🇸 US | 194ms | Gemini | Collector",
+        "🇨🇦 CA | 198ms | Gemini | Collector",
+        "🇺🇸 US | 203ms | Gemini | Collector",
+        "🇺🇸 US | 207ms | Gemini | Collector",
+        "🇺🇸 US | 209ms | Gemini | Collector",
+        "🇺🇸 US | 242ms | Gemini | Collector",
+        "🇨🇦 CA | 249ms | Gemini | Collector"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "3m",
       "tolerance": 100
     },
     {
-      "type": "vmess",
-      "tag": "🇺🇸 US | 72ms | Gemini | Collector",
-      "server": "67.220.95.3",
-      "server_port": 18000,
-      "uuid": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe",
-      "security": "auto",
-      "alter_id": 0
-    },
-    {
-      "type": "vmess",
-      "tag": "🇨🇦 CA | 90ms | Gemini | Collector",
-      "server": "134.195.196.211",
-      "server_port": 18000,
-      "uuid": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe",
-      "security": "auto",
-      "alter_id": 0
-    },
-    {
-      "type": "vmess",
-      "tag": "🇺🇸 US | 100ms | Gemini | Collector",
-      "server": "38.91.107.49",
-      "server_port": 18000,
-      "uuid": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe",
-      "security": "auto",
-      "alter_id": 0
-    },
-    {
-      "type": "vmess",
-      "tag": "🇨🇦 CA | 103ms | Gemini | Collector",
-      "server": "178.93.212.222",
-      "server_port": 11371,
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
-      "security": "auto",
-      "alter_id": 0,
+      "type": "vless",
+      "tag": "🇺🇸 US | 138ms | Gemini | Reality | Collector",
+      "server": "15.204.97.219",
+      "server_port": 23576,
+      "uuid": "48ff2b70-e180-582f-8866-d9a2edeed5f5",
+      "flow": "xtls-rprx-vision",
       "tls": {
         "enabled": true,
-        "server_name": "xmfhlpy.com"
-      }
-    },
-    {
-      "type": "vmess",
-      "tag": "🇨🇦 CA | 104ms | Gemini | Collector",
-      "server": "178.93.212.170",
-      "server_port": 1270,
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
-      "security": "auto",
-      "alter_id": 0,
-      "tls": {
-        "enabled": true,
-        "server_name": "xmfhlpy.com"
-      }
-    },
-    {
-      "type": "vmess",
-      "tag": "🇺🇸 US | 140ms | Gemini | Collector",
-      "server": "157.254.251.17",
-      "server_port": 1270,
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
-      "security": "auto",
-      "alter_id": 0,
-      "tls": {
-        "enabled": true,
-        "server_name": "xmfhlpy.com"
+        "server_name": "fuck.rkn",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s",
+          "short_id": "01"
+        }
       }
     },
     {
       "type": "shadowsocks",
-      "tag": "🇺🇸 US | 157ms | Gemini | Collector",
-      "server": "185.215.132.9",
+      "tag": "🇺🇸 US | 159ms | Gemini | Collector",
+      "server": "216.106.178.233",
       "server_port": 19999,
       "method": "aes-256-gcm",
       "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     },
     {
       "type": "vmess",
-      "tag": "🇺🇸 US | 167ms | Gemini | Collector",
+      "tag": "🇺🇸 US | 194ms | Gemini | Collector",
       "server": "92.113.194.8",
       "server_port": 1270,
       "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
@@ -151,12 +106,59 @@
       }
     },
     {
+      "type": "vmess",
+      "tag": "🇨🇦 CA | 198ms | Gemini | Collector",
+      "server": "134.195.196.211",
+      "server_port": 18000,
+      "uuid": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe",
+      "security": "auto",
+      "alter_id": 0
+    },
+    {
       "type": "shadowsocks",
-      "tag": "🇬🇧 GB | 242ms | Gemini | Collector",
-      "server": "87.82.61.117",
+      "tag": "🇺🇸 US | 203ms | Gemini | Collector",
+      "server": "67.220.67.58",
       "server_port": 19999,
       "method": "aes-256-gcm",
       "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🇺🇸 US | 207ms | Gemini | Collector",
+      "server": "67.220.71.124",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    },
+    {
+      "type": "vmess",
+      "tag": "🇺🇸 US | 209ms | Gemini | Collector",
+      "server": "67.220.95.3",
+      "server_port": 18000,
+      "uuid": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe",
+      "security": "auto",
+      "alter_id": 0
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🇺🇸 US | 242ms | Gemini | Collector",
+      "server": "185.215.132.9",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    },
+    {
+      "type": "vmess",
+      "tag": "🇨🇦 CA | 249ms | Gemini | Collector",
+      "server": "178.93.212.170",
+      "server_port": 1270,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "security": "auto",
+      "alter_id": 0,
+      "tls": {
+        "enabled": true,
+        "server_name": "xmfhlpy.com"
+      }
     },
     {
       "type": "direct",
