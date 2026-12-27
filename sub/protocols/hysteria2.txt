@@ -1,4 +1,0 @@
-hysteria2://dongtaiwang.com@62.210.124.146:22000/?insecure=1&sni=www.microsoft.com#%F0%9F%87%AB%F0%9F%87%B7%20FR%20%7C%20423ms%20%7C%20Gemini%20%7C%20lanthanum
-hysteria2://oracle_hy2_pass_2026@129.225.181.46:8443?insecure=1&sni=bing.com#%F0%9F%87%AF%F0%9F%87%B5%20JP%20%7C%20654ms%20%7C%20Gemini%20%7C%20lanthanum
-hysteria2://9df5fd4683520f3ca1b87bf140efd3e3@185.184.223.135:443?insecure=1#%F0%9F%87%AF%F0%9F%87%B5%20JP%20%7C%20751ms%20%7C%20Gemini%20%7C%20lanthanum
-hysteria2://H7mP2xY9kJ4nQ8wR5tF6vB3z@160.187.100.109:443?insecure=1&sni=160.187.100.109#%F0%9F%87%B9%F0%9F%87%BC%20TW%20%7C%20810ms%20%7C%20Gemini%20%7C%20lanthanum
