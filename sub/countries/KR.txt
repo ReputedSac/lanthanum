@@ -1,1 +1,0 @@
-hysteria2://1671a252e2a97dc2bda4e515475931da@132.226.226.189:50160?insecure=1&sni=www.bing.com%252ckr#%F0%9F%87%B0%F0%9F%87%B7%20KR%20%7C%20732ms%20%7C%20Gemini%20%7C%20lanthanum

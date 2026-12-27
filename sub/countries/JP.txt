@@ -1,1 +1,0 @@
-hysteria2://oracle_hy2_pass_2026@129.225.181.46:8443?insecure=1&sni=129.225.181.46%2Cjp%2Cjp#%F0%9F%87%AF%F0%9F%87%B5%20JP%20%7C%20684ms%20%7C%20Gemini%20%7C%20lanthanum
