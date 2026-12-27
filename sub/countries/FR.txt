@@ -1,0 +1,2 @@
+vless://19e85cce-23f3-4a4b-b28d-56104bf245a3@185.253.116.84:443?encryption=none&flow=xtls-rprx-vision&fp=&pbk=QpLsU91Oy3VtG-S7wJwUueTD_M0198Ez8tnZl7lnAH4&security=reality&sid=22c4396bd4bc&sni=www.cloudflare.com&type=tcp#%F0%9F%87%AB%F0%9F%87%B7%20FR%20%7C%20413ms%20%7C%20Reality%20%7C%20lanthanum
+hysteria2://dongtaiwang.com@62.210.124.146:22000/?insecure=1&sni=www.microsoft.com#%F0%9F%87%AB%F0%9F%87%B7%20FR%20%7C%20423ms%20%7C%20Gemini%20%7C%20lanthanum
