@@ -133,8 +133,13 @@ def _check_gemini(proxies: dict[str, str], gemini_url: str, timeout: int) -> boo
     return True
 
 
-DEFAULT_DOWNLOAD_CHECK_URL = "https://speed.cloudflare.com/__down?bytes=50000"
-DEFAULT_GOOGLE_204_URL = "https://www.google.com/generate_204"
+DEFAULT_GOOGLE_REAL_URL = "https://www.google.com/"
+DEFAULT_YOUTUBE_CHECK_URL = "https://www.youtube.com/generate_204"
+BROWSER_UA = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) "
+    "Chrome/124.0.0.0 Safari/537.36"
+)
 
 
 def _verify_real_traffic(
@@ -142,20 +147,40 @@ def _verify_real_traffic(
     download_bytes: int,
     timeout: int,
 ) -> int | None:
-    """Verify the proxy passes real traffic (Google 204 + actual payload download).
+    """Verify the proxy handles real browsing traffic (Google HTML + YouTube + 200KB download).
 
-    Returns measured approximate throughput in KB/s, or None if throttled/broken.
+    Returns measured approximate throughput in KB/s, or None if throttled/blocked/broken.
     """
-    # 1. Confirm a non-Cloudflare site responds (eliminates edge-only fake pings)
+    headers = {"User-Agent": BROWSER_UA, "Accept-Language": "en-US,en;q=0.9"}
+
+    # 1. Load real Google homepage HTML (not just a 204 ping) and reject sorry/captcha blocks
     try:
         g_resp = requests.get(
-            DEFAULT_GOOGLE_204_URL,
+            DEFAULT_GOOGLE_REAL_URL,
+            proxies=proxies,
+            timeout=max(timeout, 8),
+            allow_redirects=True,
+            headers=headers,
+        )
+        if g_resp.status_code != 200:
+            return None
+        if "google.com/sorry" in (g_resp.url or "").lower():
+            return None
+        if len(g_resp.content or b"") < 10000:
+            return None
+    except requests.RequestException:
+        return None
+
+    # 2. Verify YouTube is reachable through the tunnel
+    try:
+        yt_resp = requests.get(
+            DEFAULT_YOUTUBE_CHECK_URL,
             proxies=proxies,
             timeout=timeout,
             allow_redirects=False,
-            headers={"User-Agent": "curl/8.5.0"},
+            headers=headers,
         )
-        if g_resp.status_code not in (200, 204):
+        if yt_resp.status_code not in (200, 204):
             return None
     except requests.RequestException:
         return None
@@ -163,7 +188,7 @@ def _verify_real_traffic(
     if download_bytes <= 0:
         return 0
 
-    # 2. Actually download `download_bytes` bytes to reject stalled/throttled tunnels
+    # 3. Actually download `download_bytes` bytes (default 200 KB) to measure real throughput
     dl_url = f"https://speed.cloudflare.com/__down?bytes={int(download_bytes)}"
     start = time.monotonic()
     received = 0
@@ -171,13 +196,13 @@ def _verify_real_traffic(
         with requests.get(
             dl_url,
             proxies=proxies,
-            timeout=max(timeout, 8),
+            timeout=max(timeout, 10),
             stream=True,
-            headers={"User-Agent": "curl/8.5.0"},
+            headers={"User-Agent": BROWSER_UA},
         ) as resp:
             if resp.status_code != 200:
                 return None
-            for chunk in resp.iter_content(chunk_size=8192):
+            for chunk in resp.iter_content(chunk_size=16384):
                 if chunk:
                     received += len(chunk)
                 if received >= download_bytes:

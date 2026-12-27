@@ -255,6 +255,8 @@ def _build_display_name(node: dict[str, Any], prefix: str) -> str:
 
     if node.get("latency_ms") is not None:
         parts.append(f"{node['latency_ms']}ms")
+    if node.get("speed_kbps"):
+        parts.append(f"{node['speed_kbps']}KB/s")
     if node.get("youtube_adfree"):
         parts.append("YT-AdFree")
     if node.get("gemini_ok"):
