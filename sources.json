@@ -217,6 +217,8 @@
     "test_timeout": 6,
     "test_workers": 30,
     "max_latency_ms": 1200,
+    "verify_real_traffic": true,
+    "real_download_bytes": 50000,
     "gemini_test": true,
     "gemini_url": "https://gemini.google.com/app",
     "country_check_url": "https://www.cloudflare.com/cdn-cgi/trace",

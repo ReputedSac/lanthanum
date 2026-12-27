@@ -137,6 +137,8 @@ def main() -> int:
                     settings.get("country_check_url", "https://www.cloudflare.com/cdn-cgi/trace")
                 ),
                 stop_at=int(args.stop_at or 0),
+                verify_real_traffic=bool(settings.get("verify_real_traffic", True)),
+                real_download_bytes=int(settings.get("real_download_bytes", 50000)),
             )
             tested = True
             print(f"[collector] Alive nodes: {len(nodes)}")

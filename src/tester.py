@@ -133,6 +133,65 @@ def _check_gemini(proxies: dict[str, str], gemini_url: str, timeout: int) -> boo
     return True
 
 
+DEFAULT_DOWNLOAD_CHECK_URL = "https://speed.cloudflare.com/__down?bytes=50000"
+DEFAULT_GOOGLE_204_URL = "https://www.google.com/generate_204"
+
+
+def _verify_real_traffic(
+    proxies: dict[str, str],
+    download_bytes: int,
+    timeout: int,
+) -> int | None:
+    """Verify the proxy passes real traffic (Google 204 + actual payload download).
+
+    Returns measured approximate throughput in KB/s, or None if throttled/broken.
+    """
+    # 1. Confirm a non-Cloudflare site responds (eliminates edge-only fake pings)
+    try:
+        g_resp = requests.get(
+            DEFAULT_GOOGLE_204_URL,
+            proxies=proxies,
+            timeout=timeout,
+            allow_redirects=False,
+            headers={"User-Agent": "curl/8.5.0"},
+        )
+        if g_resp.status_code not in (200, 204):
+            return None
+    except requests.RequestException:
+        return None
+
+    if download_bytes <= 0:
+        return 0
+
+    # 2. Actually download `download_bytes` bytes to reject stalled/throttled tunnels
+    dl_url = f"https://speed.cloudflare.com/__down?bytes={int(download_bytes)}"
+    start = time.monotonic()
+    received = 0
+    try:
+        with requests.get(
+            dl_url,
+            proxies=proxies,
+            timeout=max(timeout, 8),
+            stream=True,
+            headers={"User-Agent": "curl/8.5.0"},
+        ) as resp:
+            if resp.status_code != 200:
+                return None
+            for chunk in resp.iter_content(chunk_size=8192):
+                if chunk:
+                    received += len(chunk)
+                if received >= download_bytes:
+                    break
+    except requests.RequestException:
+        return None
+
+    if received < download_bytes:
+        return None
+
+    elapsed = max(time.monotonic() - start, 0.05)
+    return int((received / 1024.0) / elapsed)
+
+
 def _probe_single_node(
     port: int,
     country_check_url: str,
@@ -140,6 +199,8 @@ def _probe_single_node(
     gemini_url: str,
     timeout: int,
     max_latency_ms: int,
+    verify_real_traffic: bool = True,
+    real_download_bytes: int = 50000,
 ) -> dict[str, Any] | None:
     proxies = {
         "http": f"http://127.0.0.1:{port}",
@@ -163,16 +224,25 @@ def _probe_single_node(
     if latency_ms > max_latency_ms:
         return None
 
+    speed_kbps: int | None = None
+    if verify_real_traffic:
+        speed_kbps = _verify_real_traffic(proxies, real_download_bytes, timeout=timeout)
+        if speed_kbps is None:
+            return None
+
     country = _parse_cf_trace_country(resp.text)
     gemini_ok = False
     if gemini_test and country not in GEMINI_BLOCKED_COUNTRIES:
         gemini_ok = _check_gemini(proxies, gemini_url, timeout=max(timeout, 8))
 
-    return {
+    result: dict[str, Any] = {
         "latency_ms": latency_ms,
         "country": country,
         "gemini_ok": gemini_ok,
     }
+    if speed_kbps is not None:
+        result["speed_kbps"] = speed_kbps
+    return result
 
 
 def _test_batch(
@@ -184,6 +254,8 @@ def _test_batch(
     timeout: int,
     max_latency_ms: int,
     workers: int,
+    verify_real_traffic: bool = True,
+    real_download_bytes: int = 50000,
 ) -> list[dict[str, Any]]:
     entries: list[tuple[dict[str, Any], int, dict[str, Any]]] = []
     ports = _allocate_free_ports(len(batch))
@@ -266,6 +338,8 @@ def _test_batch(
                             gemini_url,
                             timeout,
                             max_latency_ms,
+                            verify_real_traffic,
+                            real_download_bytes,
                         ): node
                         for node, port, _ in entries
                     }
@@ -299,10 +373,28 @@ def _test_batch(
             return []
         mid = len(batch) // 2
         left = _test_batch(
-            singbox_bin, batch[:mid], country_check_url, gemini_test, gemini_url, timeout, max_latency_ms, workers
+            singbox_bin,
+            batch[:mid],
+            country_check_url,
+            gemini_test,
+            gemini_url,
+            timeout,
+            max_latency_ms,
+            workers,
+            verify_real_traffic,
+            real_download_bytes,
         )
         right = _test_batch(
-            singbox_bin, batch[mid:], country_check_url, gemini_test, gemini_url, timeout, max_latency_ms, workers
+            singbox_bin,
+            batch[mid:],
+            country_check_url,
+            gemini_test,
+            gemini_url,
+            timeout,
+            max_latency_ms,
+            workers,
+            verify_real_traffic,
+            real_download_bytes,
         )
         return left + right
 
@@ -320,6 +412,8 @@ def test_nodes(
     gemini_url: str = "https://gemini.google.com/app",
     country_check_url: str = "https://www.cloudflare.com/cdn-cgi/trace",
     stop_at: int = 0,
+    verify_real_traffic: bool = True,
+    real_download_bytes: int = 50000,
 ) -> list[dict[str, Any]]:
     """Test a list of parsed nodes using sing-box and return working ones sorted by latency."""
     binary = singbox_bin or find_singbox_binary()
@@ -346,6 +440,8 @@ def test_nodes(
             timeout=timeout,
             max_latency_ms=max_latency_ms,
             workers=workers,
+            verify_real_traffic=verify_real_traffic,
+            real_download_bytes=real_download_bytes,
         )
         print(f"[test] Batch {batch_num}/{total_batches}: {len(passed)} alive")
         all_working.extend(passed)
