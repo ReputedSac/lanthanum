@@ -1,0 +1,1 @@
+vless://53427844-5ef5-4030-abbf-ec359c61e81d@45.76.100.165:443?encryption=none&security=reality&sni=itunes.apple.com&fp=chrome&pbk=GUZMbNjLmGwdtMOqcPguwv5ccpd-dHnEcvGFCmxjP1A&sid=9dde1fdb&type=ws&host=itunes.apple.com&path=/ws&packetEncoding=xudp#%F0%9F%87%AF%F0%9F%87%B5%20JP%20%7C%20929ms%20%7C%20141KB%2Fs%20%7C%20Gemini%20%7C%20Reality%20%7C%20lanthanum
