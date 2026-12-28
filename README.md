@@ -70,7 +70,7 @@ A fast, automated, and lightweight **V2Ray / Sing-box / Clash** config collector
 ## 📊 آمار آخرین آپدیت (Live Stats)
 
 <!-- STATS:START -->
-- **آخرین آپدیت (Last Updated):** `2026-12-28 03:37 UTC`
+- **آخرین آپدیت (Last Updated):** `2026-12-28 12:37 UTC`
 - **تعداد کل کانفیگ‌های سالم:** `10`
 - **کانفیگ‌های سازگار با Gemini:** `10`
 - **تست اتصال (Sing-box):** `فعال`
@@ -79,18 +79,17 @@ A fast, automated, and lightweight **V2Ray / Sing-box / Clash** config collector
 | :--- | :---: | :--- | :--- |
 | `vless` | 9 | [txt](sub/protocols/vless.txt) | [base64](sub/protocols/vless_base64.txt) |
 | `vmess` | 1 | [txt](sub/protocols/vmess.txt) | [base64](sub/protocols/vmess_base64.txt) |
-| `reality` | 5 | [txt](sub/protocols/reality.txt) | [base64](sub/protocols/reality_base64.txt) |
+| `reality` | 6 | [txt](sub/protocols/reality.txt) | [base64](sub/protocols/reality_base64.txt) |
 
 | کشور | تعداد | لینک ساده | لینک Base64 |
 | :--- | :---: | :--- | :--- |
+| 🇩🇪 Germany (`DE`) | 2 | [txt](sub/countries/DE.txt) | [base64](sub/countries/DE_base64.txt) |
 | 🇸🇪 Sweden (`SE`) | 2 | [txt](sub/countries/SE.txt) | [base64](sub/countries/SE_base64.txt) |
 | 🇺🇸 United States (`US`) | 2 | [txt](sub/countries/US.txt) | [base64](sub/countries/US_base64.txt) |
 | 🇧🇬 Bulgaria (`BG`) | 1 | [txt](sub/countries/BG.txt) | [base64](sub/countries/BG_base64.txt) |
 | 🇨🇦 Canada (`CA`) | 1 | [txt](sub/countries/CA.txt) | [base64](sub/countries/CA_base64.txt) |
-| 🇨🇿 Czechia (`CZ`) | 1 | [txt](sub/countries/CZ.txt) | [base64](sub/countries/CZ_base64.txt) |
-| 🇩🇪 Germany (`DE`) | 1 | [txt](sub/countries/DE.txt) | [base64](sub/countries/DE_base64.txt) |
 | 🇩🇰 Denmark (`DK`) | 1 | [txt](sub/countries/DK.txt) | [base64](sub/countries/DK_base64.txt) |
-| 🇯🇵 Japan (`JP`) | 1 | [txt](sub/countries/JP.txt) | [base64](sub/countries/JP_base64.txt) |
+| 🇸🇦 SA (`SA`) | 1 | [txt](sub/countries/SA.txt) | [base64](sub/countries/SA_base64.txt) |
 
 <!-- STATS:END -->
 
