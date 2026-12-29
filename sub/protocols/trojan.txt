@@ -1,1 +1,1 @@
-trojan://hgjkkjk66-vpnjantit.com@13.143.171.36:8443?security=tls&sni=be1.vpnjantit.com&type=tcp&headerType=none#%F0%9F%87%A9%F0%9F%87%AA%20DE%20%7C%20398ms%20%7C%20241KB%2Fs%20%7C%20Gemini%20%7C%20lanthanum
+trojan://hgjkkjk66-vpnjantit.com@13.143.171.36:8443?security=tls&sni=be1.vpnjantit.com&type=tcp&headerType=none#%F0%9F%87%A9%F0%9F%87%AA%20DE%20%7C%20654ms%20%7C%20155KB%2Fs%20%7C%20Gemini%20%7C%20lanthanum

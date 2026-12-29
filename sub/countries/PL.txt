@@ -1,0 +1,1 @@
+vless://bf52369e-108b-424a-b8fb-d6fd92bfd50f@80.47.13.5:8443?encryption=none&security=tls&sni=pl01.importmsk.org&fp=firefox&alpn=http/1.1&type=ws&host=pl01.importmsk.org&path=/api/v2/stream#%F0%9F%87%B5%F0%9F%87%B1%20PL%20%7C%20870ms%20%7C%20130KB%2Fs%20%7C%20Gemini%20%7C%20lanthanum
