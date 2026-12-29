@@ -70,9 +70,9 @@ A fast, automated, and lightweight **V2Ray / Sing-box / Clash** config collector
 ## 📊 آمار آخرین آپدیت (Live Stats)
 
 <!-- STATS:START -->
-- **آخرین آپدیت (Last Updated):** `2026-12-28 23:06 UTC`
+- **آخرین آپدیت (Last Updated):** `2026-12-29 05:05 UTC`
 - **تعداد کل کانفیگ‌های سالم:** `10`
-- **کانفیگ‌های سازگار با Gemini:** `9`
+- **کانفیگ‌های سازگار با Gemini:** `10`
 - **تست اتصال (Sing-box):** `فعال`
 
 | پروتکل | تعداد | لینک ساده | لینک Base64 |
@@ -84,13 +84,11 @@ A fast, automated, and lightweight **V2Ray / Sing-box / Clash** config collector
 
 | کشور | تعداد | لینک ساده | لینک Base64 |
 | :--- | :---: | :--- | :--- |
-| 🇩🇪 Germany (`DE`) | 2 | [txt](sub/countries/DE.txt) | [base64](sub/countries/DE_base64.txt) |
-| 🇳🇱 Netherlands (`NL`) | 2 | [txt](sub/countries/NL.txt) | [base64](sub/countries/NL_base64.txt) |
-| 🇺🇸 United States (`US`) | 2 | [txt](sub/countries/US.txt) | [base64](sub/countries/US_base64.txt) |
+| 🇩🇪 Germany (`DE`) | 5 | [txt](sub/countries/DE.txt) | [base64](sub/countries/DE_base64.txt) |
+| 🇫🇷 France (`FR`) | 2 | [txt](sub/countries/FR.txt) | [base64](sub/countries/FR_base64.txt) |
 | 🇧🇬 Bulgaria (`BG`) | 1 | [txt](sub/countries/BG.txt) | [base64](sub/countries/BG_base64.txt) |
-| 🇨🇿 Czechia (`CZ`) | 1 | [txt](sub/countries/CZ.txt) | [base64](sub/countries/CZ_base64.txt) |
-| 🇬🇧 United Kingdom (`GB`) | 1 | [txt](sub/countries/GB.txt) | [base64](sub/countries/GB_base64.txt) |
 | 🇯🇵 Japan (`JP`) | 1 | [txt](sub/countries/JP.txt) | [base64](sub/countries/JP_base64.txt) |
+| 🇳🇱 Netherlands (`NL`) | 1 | [txt](sub/countries/NL.txt) | [base64](sub/countries/NL_base64.txt) |
 
 <!-- STATS:END -->
 
