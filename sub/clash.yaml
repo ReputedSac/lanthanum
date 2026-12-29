@@ -3,7 +3,7 @@ allow-lan: false
 mode: rule
 log-level: info
 proxies:
-- name: 🇩🇪 DE | 383ms | 279KB/s | Gemini | Reality | lanthanum
+- name: 🇩🇪 DE | 388ms | 268KB/s | Gemini | Reality | lanthanum
   type: vless
   server: 87.86.210.7
   port: 52014
@@ -16,20 +16,20 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
-- name: 🇳🇱 NL | 398ms | 288KB/s | Gemini | Reality | lanthanum
+- name: 🇩🇪 DE | 399ms | 259KB/s | Gemini | Reality | lanthanum
   type: vless
-  server: 89.125.33.40
-  port: 443
-  uuid: de1a5304-526f-4707-a9bc-c17b0f0df2a3
+  server: 79.127.141.110
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   udp: true
   flow: xtls-rprx-vision
   tls: true
-  servername: www.google.com
+  servername: cloudflare.com
   client-fingerprint: chrome
   reality-opts:
-    public-key: YeiIB_72U8FbFN5hxgJsPMMQNL4y7SXlHQavUW8jTi4
-    short-id: e39809c7d243939d
-- name: 🇩🇪 DE | 412ms | 216KB/s | Gemini | Reality | lanthanum
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: 🇩🇪 DE | 412ms | 267KB/s | Gemini | Reality | lanthanum
   type: vless
   server: 45.132.245.195
   port: 31012
@@ -42,7 +42,7 @@ proxies:
   reality-opts:
     public-key: 0gn5xUYhgS8PJZGSuJDhT3jNchLO4d0HN0a3r3mXEXw
     short-id: 73c3c657
-- name: 🇩🇪 DE | 456ms | 214KB/s | Gemini | Reality | lanthanum
+- name: 🇩🇪 DE | 417ms | 263KB/s | Gemini | Reality | lanthanum
   type: vless
   server: de2.lalibobi.online
   port: 443
@@ -55,7 +55,20 @@ proxies:
   reality-opts:
     public-key: TTD2h-hUhD39pZfEOQtAjsTTR1LpN9034M2QjDSi8yE
     short-id: 569eb4ca6edbd45f
-- name: 🇧🇬 BG | 568ms | 200KB/s | Gemini | Reality | lanthanum
+- name: 🇸🇪 SE | 481ms | 233KB/s | Gemini | Reality | lanthanum
+  type: vless
+  server: 62.93.166.132
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: 🇧🇬 BG | 715ms | 190KB/s | Gemini | Reality | lanthanum
   type: vless
   server: 195.123.226.21
   port: 443
@@ -68,7 +81,7 @@ proxies:
   reality-opts:
     public-key: rabtI-ymNXBUvYYRwAw8DiR-1pdP7U0WPIaCBHEkgzo
     short-id: 77bb0d07bddbc832
-- name: 🇯🇵 JP | 842ms | 145KB/s | Gemini | Reality | lanthanum
+- name: 🇯🇵 JP | 890ms | 143KB/s | Gemini | Reality | lanthanum
   type: vless
   server: 45.76.100.165
   port: 443
@@ -85,21 +98,7 @@ proxies:
     path: /ws
     headers:
       Host: itunes.apple.com
-- name: 🇫🇷 FR | 443ms | 230KB/s | Gemini | lanthanum
-  type: vless
-  server: 15.224.250.59
-  port: 443
-  uuid: 7122b26b-d44f-4013-84c7-be94e324dea7
-  udp: true
-  tls: true
-  servername: aws96-2b5b.ir-learn.com
-  client-fingerprint: chrome
-  alpn:
-  - http/1.1
-  network: ws
-  ws-opts:
-    path: /Cpanel/Api/Logs/key=t3btdn8ivej77va5rf87uvm7zrp8vs5k42tdprssm14wd0qv7uvfanc21pkcc17m
-- name: 🇩🇪 DE | 485ms | 251KB/s | Gemini | lanthanum
+- name: 🇩🇪 DE | 482ms | 225KB/s | Gemini | lanthanum
   type: vless
   server: 3.69.57.134
   port: 443
@@ -113,14 +112,14 @@ proxies:
   network: ws
   ws-opts:
     path: /Cpanel/Api/Logs/key=zemhofvjubbzw8zsu0wop3u9df4r1mx7vl4j9cnirq7tw5p5rxu3jr9fofo0dykg
-- name: 🇩🇪 DE | 419ms | 150KB/s | Gemini | lanthanum
+- name: 🇩🇪 DE | 398ms | 241KB/s | Gemini | lanthanum
   type: trojan
   server: 13.143.171.36
   port: 8443
   password: hgjkkjk66-vpnjantit.com
   udp: true
   sni: be1.vpnjantit.com
-- name: 🇫🇷 FR | 382ms | 281KB/s | Gemini | lanthanum
+- name: 🇫🇷 FR | 385ms | 275KB/s | Gemini | lanthanum
   type: vmess
   server: 91.134.54.237
   port: 1270
@@ -135,46 +134,46 @@ proxy-groups:
   type: select
   proxies:
   - Auto
-  - 🇩🇪 DE | 383ms | 279KB/s | Gemini | Reality | lanthanum
-  - 🇳🇱 NL | 398ms | 288KB/s | Gemini | Reality | lanthanum
-  - 🇩🇪 DE | 412ms | 216KB/s | Gemini | Reality | lanthanum
-  - 🇩🇪 DE | 456ms | 214KB/s | Gemini | Reality | lanthanum
-  - 🇧🇬 BG | 568ms | 200KB/s | Gemini | Reality | lanthanum
-  - 🇯🇵 JP | 842ms | 145KB/s | Gemini | Reality | lanthanum
-  - 🇫🇷 FR | 443ms | 230KB/s | Gemini | lanthanum
-  - 🇩🇪 DE | 485ms | 251KB/s | Gemini | lanthanum
-  - 🇩🇪 DE | 419ms | 150KB/s | Gemini | lanthanum
-  - 🇫🇷 FR | 382ms | 281KB/s | Gemini | lanthanum
+  - 🇩🇪 DE | 388ms | 268KB/s | Gemini | Reality | lanthanum
+  - 🇩🇪 DE | 399ms | 259KB/s | Gemini | Reality | lanthanum
+  - 🇩🇪 DE | 412ms | 267KB/s | Gemini | Reality | lanthanum
+  - 🇩🇪 DE | 417ms | 263KB/s | Gemini | Reality | lanthanum
+  - 🇸🇪 SE | 481ms | 233KB/s | Gemini | Reality | lanthanum
+  - 🇧🇬 BG | 715ms | 190KB/s | Gemini | Reality | lanthanum
+  - 🇯🇵 JP | 890ms | 143KB/s | Gemini | Reality | lanthanum
+  - 🇩🇪 DE | 482ms | 225KB/s | Gemini | lanthanum
+  - 🇩🇪 DE | 398ms | 241KB/s | Gemini | lanthanum
+  - 🇫🇷 FR | 385ms | 275KB/s | Gemini | lanthanum
   - DIRECT
 - name: Auto
   type: url-test
   proxies:
-  - 🇩🇪 DE | 383ms | 279KB/s | Gemini | Reality | lanthanum
-  - 🇳🇱 NL | 398ms | 288KB/s | Gemini | Reality | lanthanum
-  - 🇩🇪 DE | 412ms | 216KB/s | Gemini | Reality | lanthanum
-  - 🇩🇪 DE | 456ms | 214KB/s | Gemini | Reality | lanthanum
-  - 🇧🇬 BG | 568ms | 200KB/s | Gemini | Reality | lanthanum
-  - 🇯🇵 JP | 842ms | 145KB/s | Gemini | Reality | lanthanum
-  - 🇫🇷 FR | 443ms | 230KB/s | Gemini | lanthanum
-  - 🇩🇪 DE | 485ms | 251KB/s | Gemini | lanthanum
-  - 🇩🇪 DE | 419ms | 150KB/s | Gemini | lanthanum
-  - 🇫🇷 FR | 382ms | 281KB/s | Gemini | lanthanum
+  - 🇩🇪 DE | 388ms | 268KB/s | Gemini | Reality | lanthanum
+  - 🇩🇪 DE | 399ms | 259KB/s | Gemini | Reality | lanthanum
+  - 🇩🇪 DE | 412ms | 267KB/s | Gemini | Reality | lanthanum
+  - 🇩🇪 DE | 417ms | 263KB/s | Gemini | Reality | lanthanum
+  - 🇸🇪 SE | 481ms | 233KB/s | Gemini | Reality | lanthanum
+  - 🇧🇬 BG | 715ms | 190KB/s | Gemini | Reality | lanthanum
+  - 🇯🇵 JP | 890ms | 143KB/s | Gemini | Reality | lanthanum
+  - 🇩🇪 DE | 482ms | 225KB/s | Gemini | lanthanum
+  - 🇩🇪 DE | 398ms | 241KB/s | Gemini | lanthanum
+  - 🇫🇷 FR | 385ms | 275KB/s | Gemini | lanthanum
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: Gemini
   type: url-test
   proxies:
-  - 🇩🇪 DE | 383ms | 279KB/s | Gemini | Reality | lanthanum
-  - 🇳🇱 NL | 398ms | 288KB/s | Gemini | Reality | lanthanum
-  - 🇩🇪 DE | 412ms | 216KB/s | Gemini | Reality | lanthanum
-  - 🇩🇪 DE | 456ms | 214KB/s | Gemini | Reality | lanthanum
-  - 🇧🇬 BG | 568ms | 200KB/s | Gemini | Reality | lanthanum
-  - 🇯🇵 JP | 842ms | 145KB/s | Gemini | Reality | lanthanum
-  - 🇫🇷 FR | 443ms | 230KB/s | Gemini | lanthanum
-  - 🇩🇪 DE | 485ms | 251KB/s | Gemini | lanthanum
-  - 🇩🇪 DE | 419ms | 150KB/s | Gemini | lanthanum
-  - 🇫🇷 FR | 382ms | 281KB/s | Gemini | lanthanum
+  - 🇩🇪 DE | 388ms | 268KB/s | Gemini | Reality | lanthanum
+  - 🇩🇪 DE | 399ms | 259KB/s | Gemini | Reality | lanthanum
+  - 🇩🇪 DE | 412ms | 267KB/s | Gemini | Reality | lanthanum
+  - 🇩🇪 DE | 417ms | 263KB/s | Gemini | Reality | lanthanum
+  - 🇸🇪 SE | 481ms | 233KB/s | Gemini | Reality | lanthanum
+  - 🇧🇬 BG | 715ms | 190KB/s | Gemini | Reality | lanthanum
+  - 🇯🇵 JP | 890ms | 143KB/s | Gemini | Reality | lanthanum
+  - 🇩🇪 DE | 482ms | 225KB/s | Gemini | lanthanum
+  - 🇩🇪 DE | 398ms | 241KB/s | Gemini | lanthanum
+  - 🇫🇷 FR | 385ms | 275KB/s | Gemini | lanthanum
   url: https://gemini.google.com/app
   interval: 300
   tolerance: 150

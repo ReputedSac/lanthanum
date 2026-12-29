@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-29 05:05 UTC",
+  "updated_at": "2026-12-29 14:07 UTC",
   "tested": true,
-  "raw_uris_fetched": 2763,
-  "unique_parsed_nodes": 1543,
+  "raw_uris_fetched": 2827,
+  "unique_parsed_nodes": 1562,
   "exported_total": 10,
   "gemini_total": 10,
   "protocols": {
     "vless": 8,
     "vmess": 1,
     "trojan": 1,
-    "reality": 6
+    "reality": 7
   },
   "countries": {
-    "DE": 5,
-    "FR": 2,
+    "DE": 6,
     "BG": 1,
+    "FR": 1,
     "JP": 1,
-    "NL": 1
+    "SE": 1
   },
   "fetch": {
     "telegram_channels": 0,
@@ -24,6 +24,6 @@
     "telegram_uris": 0,
     "subscription_urls": 5,
     "subscription_ok": 4,
-    "subscription_uris": 2763
+    "subscription_uris": 2827
   }
 }
