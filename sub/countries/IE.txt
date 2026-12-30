@@ -1,0 +1,1 @@
+vless://8ebb90ec-bc3e-4a67-b230-040cb9fd2229@34.255.236.200:443?alpn=http/1.1&encryption=none&fp=chrome&host=aws23-5f99.ir-learn.com&path=/Cpanel/Api/Logs/key=zeycbuposcufu3uki6vctw6uicg7idwpngkik274sbbbs2jbrfsxp5mg3kp4txzu&security=tls&sni=aws23-5f99.ir-learn.com&type=ws#%F0%9F%87%AE%F0%9F%87%AA%20IE%20%7C%202330ms%20%7C%20143KB%2Fs%20%7C%20Gemini%20%7C%20lanthanum
