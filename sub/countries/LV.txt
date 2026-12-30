@@ -1,0 +1,1 @@
+trojan://YDMXZS3EHN7wJLMC_ZKF6URu9gBpNMbm@lv.bloody-vpn.fun:443?type=grpc&security=tls&serviceName=reserve&sni=lv.bloody-vpn.fun&fp=chrome&alpn=h2#%F0%9F%87%B1%F0%9F%87%BB%20LV%20%7C%20737ms%20%7C%20327KB%2Fs%20%7C%20Gemini%20%7C%20lanthanum
