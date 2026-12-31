@@ -70,7 +70,7 @@ A fast, automated, and lightweight **V2Ray / Sing-box / Clash** config collector
 ## 📊 آمار آخرین آپدیت (Live Stats)
 
 <!-- STATS:START -->
-- **آخرین آپدیت (Last Updated):** `2026-12-31 00:15 UTC`
+- **آخرین آپدیت (Last Updated):** `2026-12-31 07:33 UTC`
 - **تعداد کل کانفیگ‌های سالم:** `10`
 - **کانفیگ‌های سازگار با Gemini:** `10`
 - **تست اتصال (Sing-box):** `فعال`
@@ -85,12 +85,14 @@ A fast, automated, and lightweight **V2Ray / Sing-box / Clash** config collector
 | کشور | تعداد | لینک ساده | لینک Base64 |
 | :--- | :---: | :--- | :--- |
 | 🇩🇪 Germany (`DE`) | 2 | [txt](sub/countries/DE.txt) | [base64](sub/countries/DE_base64.txt) |
-| 🇮🇪 Ireland (`IE`) | 2 | [txt](sub/countries/IE.txt) | [base64](sub/countries/IE_base64.txt) |
-| 🇺🇸 United States (`US`) | 2 | [txt](sub/countries/US.txt) | [base64](sub/countries/US_base64.txt) |
 | 🇨🇦 Canada (`CA`) | 1 | [txt](sub/countries/CA.txt) | [base64](sub/countries/CA_base64.txt) |
-| 🇬🇧 United Kingdom (`GB`) | 1 | [txt](sub/countries/GB.txt) | [base64](sub/countries/GB_base64.txt) |
+| 🇫🇮 Finland (`FI`) | 1 | [txt](sub/countries/FI.txt) | [base64](sub/countries/FI_base64.txt) |
+| 🇫🇷 France (`FR`) | 1 | [txt](sub/countries/FR.txt) | [base64](sub/countries/FR_base64.txt) |
+| 🇮🇪 Ireland (`IE`) | 1 | [txt](sub/countries/IE.txt) | [base64](sub/countries/IE_base64.txt) |
+| 🇱🇻 Latvia (`LV`) | 1 | [txt](sub/countries/LV.txt) | [base64](sub/countries/LV_base64.txt) |
 | 🇳🇱 Netherlands (`NL`) | 1 | [txt](sub/countries/NL.txt) | [base64](sub/countries/NL_base64.txt) |
 | 🇸🇪 Sweden (`SE`) | 1 | [txt](sub/countries/SE.txt) | [base64](sub/countries/SE_base64.txt) |
+| 🇺🇸 United States (`US`) | 1 | [txt](sub/countries/US.txt) | [base64](sub/countries/US_base64.txt) |
 
 <!-- STATS:END -->
 
