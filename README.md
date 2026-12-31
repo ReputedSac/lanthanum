@@ -70,28 +70,23 @@ A fast, automated, and lightweight **V2Ray / Sing-box / Clash** config collector
 ## 📊 آمار آخرین آپدیت (Live Stats)
 
 <!-- STATS:START -->
-- **آخرین آپدیت (Last Updated):** `2026-12-31 07:33 UTC`
-- **تعداد کل کانفیگ‌های سالم:** `10`
-- **کانفیگ‌های سازگار با Gemini:** `10`
+- **آخرین آپدیت (Last Updated):** `2026-12-31 15:52 UTC`
+- **تعداد کل کانفیگ‌های سالم:** `5`
+- **کانفیگ‌های سازگار با Gemini:** `5`
 - **تست اتصال (Sing-box):** `فعال`
 
 | پروتکل | تعداد | لینک ساده | لینک Base64 |
 | :--- | :---: | :--- | :--- |
-| `vless` | 8 | [txt](sub/protocols/vless.txt) | [base64](sub/protocols/vless_base64.txt) |
+| `vless` | 4 | [txt](sub/protocols/vless.txt) | [base64](sub/protocols/vless_base64.txt) |
 | `vmess` | 1 | [txt](sub/protocols/vmess.txt) | [base64](sub/protocols/vmess_base64.txt) |
-| `trojan` | 1 | [txt](sub/protocols/trojan.txt) | [base64](sub/protocols/trojan_base64.txt) |
 | `reality` | 4 | [txt](sub/protocols/reality.txt) | [base64](sub/protocols/reality_base64.txt) |
 
 | کشور | تعداد | لینک ساده | لینک Base64 |
 | :--- | :---: | :--- | :--- |
-| 🇩🇪 Germany (`DE`) | 2 | [txt](sub/countries/DE.txt) | [base64](sub/countries/DE_base64.txt) |
-| 🇨🇦 Canada (`CA`) | 1 | [txt](sub/countries/CA.txt) | [base64](sub/countries/CA_base64.txt) |
+| 🇧🇬 Bulgaria (`BG`) | 1 | [txt](sub/countries/BG.txt) | [base64](sub/countries/BG_base64.txt) |
 | 🇫🇮 Finland (`FI`) | 1 | [txt](sub/countries/FI.txt) | [base64](sub/countries/FI_base64.txt) |
-| 🇫🇷 France (`FR`) | 1 | [txt](sub/countries/FR.txt) | [base64](sub/countries/FR_base64.txt) |
-| 🇮🇪 Ireland (`IE`) | 1 | [txt](sub/countries/IE.txt) | [base64](sub/countries/IE_base64.txt) |
-| 🇱🇻 Latvia (`LV`) | 1 | [txt](sub/countries/LV.txt) | [base64](sub/countries/LV_base64.txt) |
 | 🇳🇱 Netherlands (`NL`) | 1 | [txt](sub/countries/NL.txt) | [base64](sub/countries/NL_base64.txt) |
-| 🇸🇪 Sweden (`SE`) | 1 | [txt](sub/countries/SE.txt) | [base64](sub/countries/SE_base64.txt) |
+| 🇸🇬 Singapore (`SG`) | 1 | [txt](sub/countries/SG.txt) | [base64](sub/countries/SG_base64.txt) |
 | 🇺🇸 United States (`US`) | 1 | [txt](sub/countries/US.txt) | [base64](sub/countries/US_base64.txt) |
 
 <!-- STATS:END -->
