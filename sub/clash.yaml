@@ -3,9 +3,9 @@ allow-lan: false
 mode: rule
 log-level: info
 proxies:
-- name: 🇸🇪 SE | 706ms | 159KB/s | Gemini | Reality | lanthanum
+- name: 🇺🇸 US | 223ms | 459KB/s | Gemini | Reality | lanthanum
   type: vless
-  server: 62.93.166.145
+  server: 67.220.85.109
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   udp: true
@@ -16,46 +16,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
-- name: 🇫🇮 FI | 707ms | 133KB/s | Gemini | Reality | lanthanum
-  type: vless
-  server: 77.83.247.149
-  port: 443
-  uuid: 22ddd10f-c3c9-5f31-a315-1b8928b4a38c
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.cloudflare.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA
-    short-id: 1b430b2d
-- name: 🇸🇬 SG | 744ms | 143KB/s | Gemini | Reality | lanthanum
-  type: vless
-  server: 46.250.231.137
-  port: 443
-  uuid: 34e9c1d1-46ff-4561-bb56-4eafa8d3f195
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.ubuntu.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: nR5wnQRneBv-NV-NlHhbpbHFdn6JMMQvRXHJLoHk0DE
-    short-id: d073dd2e8fded097
-- name: 🇵🇱 PL | 791ms | 100KB/s | Gemini | Reality | lanthanum
-  type: vless
-  server: 151.115.96.84
-  port: 6748
-  uuid: 859b7d71-a9fc-4234-8e03-42eb876a170a
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: culpavd.net
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: jGmjU0vrRXCnIwn0rVatYKf5ihWZhMvqidp2ceY1QAM
-    short-id: 8c01e365
-- name: 🇧🇬 BG | 826ms | 135KB/s | Gemini | Reality | lanthanum
+- name: 🇧🇬 BG | 696ms | 166KB/s | Gemini | Reality | lanthanum
   type: vless
   server: 195.123.226.21
   port: 443
@@ -68,32 +29,33 @@ proxies:
   reality-opts:
     public-key: rabtI-ymNXBUvYYRwAw8DiR-1pdP7U0WPIaCBHEkgzo
     short-id: 77bb0d07bddbc832
-- name: 🇨🇦 CA | 399ms | 305KB/s | Gemini | lanthanum
+- name: 🇸🇪 SE | 704ms | 137KB/s | Gemini | Reality | lanthanum
   type: vless
-  server: aws21-d83b.ir-learn.com
+  server: 212.2.36.103
   port: 443
-  uuid: f08dd7d5-13d4-4bfa-9796-248feb4d1796
+  uuid: ba93203b-4f07-4bd1-a170-6f19d93665bf
   udp: true
+  flow: xtls-rprx-vision
   tls: true
-  servername: aws21-d83b.ir-learn.com
+  servername: aa4de5t.se-p1.hopnode.icu
   client-fingerprint: chrome
-  alpn:
-  - http/1.1
-  network: ws
-  ws-opts:
-    path: /Cpanel/Api/Logs/key=42hmzzz2v1kyfm8bfyhl8vmo8g4969y3upt3qkqvxzbv7lots91lap980apo24b2
-- name: 🇫🇷 FR | 738ms | 153KB/s | Gemini | lanthanum
+  reality-opts:
+    public-key: bCmM5vFTSM0HqujNeaoxOqOJu3taLdV3pQ94evfSYGU
+    short-id: 227f99523234d6c5
+- name: 🇷🇴 RO | 2229ms | 64KB/s | Gemini | Reality | lanthanum
   type: vless
-  server: 15.224.250.59
-  port: 443
-  uuid: 7122b26b-d44f-4013-84c7-be94e324dea7
+  server: 81.180.93.162
+  port: 858
+  uuid: fd2d497a-8aa5-4786-a0ef-5ac778d249f3
   udp: true
+  flow: xtls-rprx-vision
   tls: true
-  servername: aws96-2b5b.ir-learn.com
-  network: ws
-  ws-opts:
-    path: /Cpanel/Api/Logs/key=t3btdn8ivej77va5rf87uvm7zrp8vs5k42tdprssm14wd0qv7uvfanc21pkcc17m
-- name: 🇸🇪 SE | 838ms | 142KB/s | Gemini | lanthanum
+  servername: mobile.telekom.ro
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: pkXw-bIo_cCG58wzJX_U2IDxnLnrevJk3Zdo4ft2eTE
+    short-id: b25fad35f7a026d8
+- name: 🇸🇪 SE | 655ms | 188KB/s | Gemini | lanthanum
   type: vless
   server: 13.63.224.148
   port: 443
@@ -107,26 +69,36 @@ proxies:
   network: ws
   ws-opts:
     path: /Cpanel/Api/Logs/key=82588yow2evvxufkicgqw2jt2rylkrayw6d8rfn0nec8vl2vorhvhktq750adlqf
-- name: 🇷🇴 RO | 1388ms | 95KB/s | Gemini | lanthanum
+- name: 🇮🇪 IE | 1918ms | 56KB/s | Gemini | lanthanum
   type: vless
-  server: 82.41.119.31
-  port: 8443
-  uuid: bbc9327b-666a-42c2-b6df-0e41f4ca2322
+  server: 63.33.112.153
+  port: 443
+  uuid: 3ef6bee2-dfba-4f2f-8248-885178ac17e4
   udp: true
   tls: true
-  servername: cdn-static.aleque-cdn.net
-  client-fingerprint: firefox
+  servername: aws95-03d6.ir-learn.com
+  client-fingerprint: chrome
   alpn:
   - http/1.1
   network: ws
   ws-opts:
-    path: /entry/aleque/xzone
-    headers:
-      Host: cdn-static.aleque-cdn.net
-- name: 🇺🇸 US | 142ms | 702KB/s | Gemini | lanthanum
+    path: /Cpanel/Api/Logs/key=5kap2udvc1mknx3k3idr8b2qftfu9tt4yf34tfjwj1ywglwzftk3r3yotu1sstbv
+- name: 🇱🇻 LV | 590ms | 429KB/s | Gemini | lanthanum
+  type: trojan
+  server: 31.58.46.233
+  port: 443
+  password: YDMXZS3EHN7wJLMC_ZKF6URu9gBpNMbm
+  udp: true
+  sni: lv.bloody-vpn.fun
+  alpn:
+  - h2
+  network: grpc
+  grpc-opts:
+    grpc-service-name: reserve
+- name: 🇺🇸 US | 126ms | 1228KB/s | Gemini | lanthanum
   type: vmess
-  server: 185.122.130.15
-  port: 11371
+  server: 162.211.120.108
+  port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
@@ -138,46 +110,40 @@ proxy-groups:
   type: select
   proxies:
   - Auto
-  - 🇸🇪 SE | 706ms | 159KB/s | Gemini | Reality | lanthanum
-  - 🇫🇮 FI | 707ms | 133KB/s | Gemini | Reality | lanthanum
-  - 🇸🇬 SG | 744ms | 143KB/s | Gemini | Reality | lanthanum
-  - 🇵🇱 PL | 791ms | 100KB/s | Gemini | Reality | lanthanum
-  - 🇧🇬 BG | 826ms | 135KB/s | Gemini | Reality | lanthanum
-  - 🇨🇦 CA | 399ms | 305KB/s | Gemini | lanthanum
-  - 🇫🇷 FR | 738ms | 153KB/s | Gemini | lanthanum
-  - 🇸🇪 SE | 838ms | 142KB/s | Gemini | lanthanum
-  - 🇷🇴 RO | 1388ms | 95KB/s | Gemini | lanthanum
-  - 🇺🇸 US | 142ms | 702KB/s | Gemini | lanthanum
+  - 🇺🇸 US | 223ms | 459KB/s | Gemini | Reality | lanthanum
+  - 🇧🇬 BG | 696ms | 166KB/s | Gemini | Reality | lanthanum
+  - 🇸🇪 SE | 704ms | 137KB/s | Gemini | Reality | lanthanum
+  - 🇷🇴 RO | 2229ms | 64KB/s | Gemini | Reality | lanthanum
+  - 🇸🇪 SE | 655ms | 188KB/s | Gemini | lanthanum
+  - 🇮🇪 IE | 1918ms | 56KB/s | Gemini | lanthanum
+  - 🇱🇻 LV | 590ms | 429KB/s | Gemini | lanthanum
+  - 🇺🇸 US | 126ms | 1228KB/s | Gemini | lanthanum
   - DIRECT
 - name: Auto
   type: url-test
   proxies:
-  - 🇸🇪 SE | 706ms | 159KB/s | Gemini | Reality | lanthanum
-  - 🇫🇮 FI | 707ms | 133KB/s | Gemini | Reality | lanthanum
-  - 🇸🇬 SG | 744ms | 143KB/s | Gemini | Reality | lanthanum
-  - 🇵🇱 PL | 791ms | 100KB/s | Gemini | Reality | lanthanum
-  - 🇧🇬 BG | 826ms | 135KB/s | Gemini | Reality | lanthanum
-  - 🇨🇦 CA | 399ms | 305KB/s | Gemini | lanthanum
-  - 🇫🇷 FR | 738ms | 153KB/s | Gemini | lanthanum
-  - 🇸🇪 SE | 838ms | 142KB/s | Gemini | lanthanum
-  - 🇷🇴 RO | 1388ms | 95KB/s | Gemini | lanthanum
-  - 🇺🇸 US | 142ms | 702KB/s | Gemini | lanthanum
+  - 🇺🇸 US | 223ms | 459KB/s | Gemini | Reality | lanthanum
+  - 🇧🇬 BG | 696ms | 166KB/s | Gemini | Reality | lanthanum
+  - 🇸🇪 SE | 704ms | 137KB/s | Gemini | Reality | lanthanum
+  - 🇷🇴 RO | 2229ms | 64KB/s | Gemini | Reality | lanthanum
+  - 🇸🇪 SE | 655ms | 188KB/s | Gemini | lanthanum
+  - 🇮🇪 IE | 1918ms | 56KB/s | Gemini | lanthanum
+  - 🇱🇻 LV | 590ms | 429KB/s | Gemini | lanthanum
+  - 🇺🇸 US | 126ms | 1228KB/s | Gemini | lanthanum
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: Gemini
   type: url-test
   proxies:
-  - 🇸🇪 SE | 706ms | 159KB/s | Gemini | Reality | lanthanum
-  - 🇫🇮 FI | 707ms | 133KB/s | Gemini | Reality | lanthanum
-  - 🇸🇬 SG | 744ms | 143KB/s | Gemini | Reality | lanthanum
-  - 🇵🇱 PL | 791ms | 100KB/s | Gemini | Reality | lanthanum
-  - 🇧🇬 BG | 826ms | 135KB/s | Gemini | Reality | lanthanum
-  - 🇨🇦 CA | 399ms | 305KB/s | Gemini | lanthanum
-  - 🇫🇷 FR | 738ms | 153KB/s | Gemini | lanthanum
-  - 🇸🇪 SE | 838ms | 142KB/s | Gemini | lanthanum
-  - 🇷🇴 RO | 1388ms | 95KB/s | Gemini | lanthanum
-  - 🇺🇸 US | 142ms | 702KB/s | Gemini | lanthanum
+  - 🇺🇸 US | 223ms | 459KB/s | Gemini | Reality | lanthanum
+  - 🇧🇬 BG | 696ms | 166KB/s | Gemini | Reality | lanthanum
+  - 🇸🇪 SE | 704ms | 137KB/s | Gemini | Reality | lanthanum
+  - 🇷🇴 RO | 2229ms | 64KB/s | Gemini | Reality | lanthanum
+  - 🇸🇪 SE | 655ms | 188KB/s | Gemini | lanthanum
+  - 🇮🇪 IE | 1918ms | 56KB/s | Gemini | lanthanum
+  - 🇱🇻 LV | 590ms | 429KB/s | Gemini | lanthanum
+  - 🇺🇸 US | 126ms | 1228KB/s | Gemini | lanthanum
   url: https://gemini.google.com/app
   interval: 300
   tolerance: 150
