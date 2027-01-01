@@ -32,14 +32,16 @@
       "tag": "proxy",
       "outbounds": [
         "auto",
-        "🇺🇸 US | 111ms | 796KB/s | Gemini | Reality | lanthanum",
-        "🇬🇧 GB | 326ms | 321KB/s | Gemini | Reality | lanthanum",
-        "🇳🇱 NL | 433ms | 272KB/s | Gemini | Reality | lanthanum",
-        "🇨🇦 CA | 130ms | 985KB/s | Gemini | lanthanum",
-        "🇺🇸 US | 172ms | 218KB/s | Gemini | lanthanum",
-        "🇮🇪 IE | 385ms | 285KB/s | Gemini | lanthanum",
-        "🇸🇪 SE | 523ms | 228KB/s | Gemini | lanthanum",
-        "🇩🇪 DE | 393ms | 277KB/s | Gemini | lanthanum",
+        "🇸🇪 SE | 706ms | 159KB/s | Gemini | Reality | lanthanum",
+        "🇫🇮 FI | 707ms | 133KB/s | Gemini | Reality | lanthanum",
+        "🇸🇬 SG | 744ms | 143KB/s | Gemini | Reality | lanthanum",
+        "🇵🇱 PL | 791ms | 100KB/s | Gemini | Reality | lanthanum",
+        "🇧🇬 BG | 826ms | 135KB/s | Gemini | Reality | lanthanum",
+        "🇨🇦 CA | 399ms | 305KB/s | Gemini | lanthanum",
+        "🇫🇷 FR | 738ms | 153KB/s | Gemini | lanthanum",
+        "🇸🇪 SE | 838ms | 142KB/s | Gemini | lanthanum",
+        "🇷🇴 RO | 1388ms | 95KB/s | Gemini | lanthanum",
+        "🇺🇸 US | 142ms | 702KB/s | Gemini | lanthanum",
         "direct"
       ]
     },
@@ -47,14 +49,16 @@
       "type": "urltest",
       "tag": "auto",
       "outbounds": [
-        "🇺🇸 US | 111ms | 796KB/s | Gemini | Reality | lanthanum",
-        "🇬🇧 GB | 326ms | 321KB/s | Gemini | Reality | lanthanum",
-        "🇳🇱 NL | 433ms | 272KB/s | Gemini | Reality | lanthanum",
-        "🇨🇦 CA | 130ms | 985KB/s | Gemini | lanthanum",
-        "🇺🇸 US | 172ms | 218KB/s | Gemini | lanthanum",
-        "🇮🇪 IE | 385ms | 285KB/s | Gemini | lanthanum",
-        "🇸🇪 SE | 523ms | 228KB/s | Gemini | lanthanum",
-        "🇩🇪 DE | 393ms | 277KB/s | Gemini | lanthanum"
+        "🇸🇪 SE | 706ms | 159KB/s | Gemini | Reality | lanthanum",
+        "🇫🇮 FI | 707ms | 133KB/s | Gemini | Reality | lanthanum",
+        "🇸🇬 SG | 744ms | 143KB/s | Gemini | Reality | lanthanum",
+        "🇵🇱 PL | 791ms | 100KB/s | Gemini | Reality | lanthanum",
+        "🇧🇬 BG | 826ms | 135KB/s | Gemini | Reality | lanthanum",
+        "🇨🇦 CA | 399ms | 305KB/s | Gemini | lanthanum",
+        "🇫🇷 FR | 738ms | 153KB/s | Gemini | lanthanum",
+        "🇸🇪 SE | 838ms | 142KB/s | Gemini | lanthanum",
+        "🇷🇴 RO | 1388ms | 95KB/s | Gemini | lanthanum",
+        "🇺🇸 US | 142ms | 702KB/s | Gemini | lanthanum"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "3m",
@@ -62,8 +66,8 @@
     },
     {
       "type": "vless",
-      "tag": "🇺🇸 US | 111ms | 796KB/s | Gemini | Reality | lanthanum",
-      "server": "38.64.138.26",
+      "tag": "🇸🇪 SE | 706ms | 159KB/s | Gemini | Reality | lanthanum",
+      "server": "62.93.166.145",
       "server_port": 52014,
       "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
       "flow": "xtls-rprx-vision",
@@ -72,7 +76,7 @@
         "server_name": "cloudflare.com",
         "utls": {
           "enabled": true,
-          "fingerprint": "chrome"
+          "fingerprint": "random"
         },
         "reality": {
           "enabled": true,
@@ -83,10 +87,10 @@
     },
     {
       "type": "vless",
-      "tag": "🇬🇧 GB | 326ms | 321KB/s | Gemini | Reality | lanthanum",
-      "server": "57.128.159.177",
+      "tag": "🇫🇮 FI | 707ms | 133KB/s | Gemini | Reality | lanthanum",
+      "server": "77.83.247.149",
       "server_port": 443,
-      "uuid": "0574bf4a-8d71-4eb0-898c-e0505d2bcd06",
+      "uuid": "22ddd10f-c3c9-5f31-a315-1b8928b4a38c",
       "flow": "xtls-rprx-vision",
       "tls": {
         "enabled": true,
@@ -97,35 +101,77 @@
         },
         "reality": {
           "enabled": true,
-          "public_key": "ZxEUAHeyhwAY6Pd_mYrDmXvLLpIWYrDreKMRoEa6A3k",
-          "short_id": "91caff7495c0"
+          "public_key": "RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA",
+          "short_id": "1b430b2d"
         }
       }
     },
     {
       "type": "vless",
-      "tag": "🇳🇱 NL | 433ms | 272KB/s | Gemini | Reality | lanthanum",
-      "server": "31.56.214.236",
+      "tag": "🇸🇬 SG | 744ms | 143KB/s | Gemini | Reality | lanthanum",
+      "server": "46.250.231.137",
       "server_port": 443,
-      "uuid": "0139a115-6885-4a78-85f4-cca41306b416",
+      "uuid": "34e9c1d1-46ff-4561-bb56-4eafa8d3f195",
       "flow": "xtls-rprx-vision",
       "tls": {
         "enabled": true,
-        "server_name": "de.autoparts244.net",
+        "server_name": "www.ubuntu.com",
         "utls": {
           "enabled": true,
-          "fingerprint": "firefox"
+          "fingerprint": "chrome"
         },
         "reality": {
           "enabled": true,
-          "public_key": "TDYUzMjtAUkbHkTYQr2hBZ9CBrf2hRhRmkC1mDNlWQg",
-          "short_id": "e6ca1c6d68a99ce6"
+          "public_key": "nR5wnQRneBv-NV-NlHhbpbHFdn6JMMQvRXHJLoHk0DE",
+          "short_id": "d073dd2e8fded097"
         }
       }
     },
     {
       "type": "vless",
-      "tag": "🇨🇦 CA | 130ms | 985KB/s | Gemini | lanthanum",
+      "tag": "🇵🇱 PL | 791ms | 100KB/s | Gemini | Reality | lanthanum",
+      "server": "151.115.96.84",
+      "server_port": 6748,
+      "uuid": "859b7d71-a9fc-4234-8e03-42eb876a170a",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "culpavd.net",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "jGmjU0vrRXCnIwn0rVatYKf5ihWZhMvqidp2ceY1QAM",
+          "short_id": "8c01e365"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇧🇬 BG | 826ms | 135KB/s | Gemini | Reality | lanthanum",
+      "server": "195.123.226.21",
+      "server_port": 443,
+      "uuid": "6589c320-db68-43cd-a273-b46299bab355",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "gateway.icloud.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "rabtI-ymNXBUvYYRwAw8DiR-1pdP7U0WPIaCBHEkgzo",
+          "short_id": "77bb0d07bddbc832"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇨🇦 CA | 399ms | 305KB/s | Gemini | lanthanum",
       "server": "aws21-d83b.ir-learn.com",
       "server_port": 443,
       "uuid": "f08dd7d5-13d4-4bfa-9796-248feb4d1796",
@@ -150,63 +196,38 @@
     },
     {
       "type": "vless",
-      "tag": "🇺🇸 US | 172ms | 218KB/s | Gemini | lanthanum",
-      "server": "aws25-1c33.ir-learn.com",
+      "tag": "🇫🇷 FR | 738ms | 153KB/s | Gemini | lanthanum",
+      "server": "15.224.250.59",
       "server_port": 443,
-      "uuid": "a3a26b69-84b3-4355-af99-64962794f5e3",
+      "uuid": "7122b26b-d44f-4013-84c7-be94e324dea7",
       "tls": {
         "enabled": true,
-        "server_name": "aws25-1c33.ir-learn.com",
-        "alpn": [
-          "http/1.1"
-        ],
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
+        "server_name": "aws96-2b5b.ir-learn.com"
       },
       "transport": {
         "type": "ws",
-        "path": "/Cpanel/Api/Logs/key=k8cw23t17jcly5pszjw7f1uf073k8cvpihnbfbxftsvaludehjobffxeuqnebd9s",
+        "path": "/Cpanel/Api/Logs/key=t3btdn8ivej77va5rf87uvm7zrp8vs5k42tdprssm14wd0qv7uvfanc21pkcc17m",
         "headers": {
-          "Host": "aws25-1c33.ir-learn.com"
+          "Host": "aws96-2b5b.ir-learn.com"
         }
       }
     },
     {
       "type": "vless",
-      "tag": "🇮🇪 IE | 385ms | 285KB/s | Gemini | lanthanum",
-      "server": "63.33.112.153",
-      "server_port": 443,
-      "uuid": "3ef6bee2-dfba-4f2f-8248-885178ac17e4",
-      "tls": {
-        "enabled": true,
-        "server_name": "aws95-03d6.ir-learn.com",
-        "alpn": [
-          "http/1.1"
-        ],
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/Cpanel/Api/Logs/key=5kap2udvc1mknx3k3idr8b2qftfu9tt4yf34tfjwj1ywglwzftk3r3yotu1sstbv",
-        "headers": {
-          "Host": "aws95-03d6.ir-learn.com"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "🇸🇪 SE | 523ms | 228KB/s | Gemini | lanthanum",
+      "tag": "🇸🇪 SE | 838ms | 142KB/s | Gemini | lanthanum",
       "server": "13.63.224.148",
       "server_port": 443,
       "uuid": "39934ef3-de9f-479f-870e-17a5bb1d6080",
       "tls": {
         "enabled": true,
-        "server_name": "aws20-a6b4.ir-learn.com"
+        "server_name": "aws20-a6b4.ir-learn.com",
+        "alpn": [
+          "http/1.1"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
       },
       "transport": {
         "type": "ws",
@@ -217,10 +238,35 @@
       }
     },
     {
+      "type": "vless",
+      "tag": "🇷🇴 RO | 1388ms | 95KB/s | Gemini | lanthanum",
+      "server": "82.41.119.31",
+      "server_port": 8443,
+      "uuid": "bbc9327b-666a-42c2-b6df-0e41f4ca2322",
+      "tls": {
+        "enabled": true,
+        "server_name": "cdn-static.aleque-cdn.net",
+        "alpn": [
+          "http/1.1"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/entry/aleque/xzone",
+        "headers": {
+          "Host": "cdn-static.aleque-cdn.net"
+        }
+      }
+    },
+    {
       "type": "vmess",
-      "tag": "🇩🇪 DE | 393ms | 277KB/s | Gemini | lanthanum",
-      "server": "87.83.235.8",
-      "server_port": 1270,
+      "tag": "🇺🇸 US | 142ms | 702KB/s | Gemini | lanthanum",
+      "server": "185.122.130.15",
+      "server_port": 11371,
       "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
       "security": "auto",
       "alter_id": 0,
