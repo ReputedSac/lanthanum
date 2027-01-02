@@ -1,0 +1,1 @@
+vless://37f94147-a4ba-4fa8-b799-d7a81950942f@72.56.97.48:2066?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&sni=google.com&pbk=mZUY1fXPvBWOdwMMrZnX1D1SlrerBHDBPhg_SHvV7xE&sid=1b2a3f&fp=chrome#%F0%9F%87%B3%F0%9F%87%B1%20NL%20%7C%20499ms%20%7C%20206KB%2Fs%20%7C%20Gemini%20%7C%20Reality%20%7C%20lanthanum
