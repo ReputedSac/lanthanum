@@ -1,1 +1,0 @@
-vless://6e625826-8d8e-41d5-b661-159db01fc30c@198.105.112.30:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.ubuntu.com&pbk=J-YB9xKOF8dI1qha6Hyjpm9XUOcxb87RqGlqncgy3zU&sid=f40f9a1f47ea4429&type=tcp&headerType=none#%F0%9F%87%B3%F0%9F%87%B1%20NL%20%7C%20610ms%20%7C%20175KB%2Fs%20%7C%20Gemini%20%7C%20Reality%20%7C%20lanthanum

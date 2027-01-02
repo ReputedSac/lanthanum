@@ -70,7 +70,7 @@ A fast, automated, and lightweight **V2Ray / Sing-box / Clash** config collector
 ## 📊 آمار آخرین آپدیت (Live Stats)
 
 <!-- STATS:START -->
-- **آخرین آپدیت (Last Updated):** `2027-01-02 00:23 UTC`
+- **آخرین آپدیت (Last Updated):** `2027-01-02 07:22 UTC`
 - **تعداد کل کانفیگ‌های سالم:** `10`
 - **کانفیگ‌های سازگار با Gemini:** `10`
 - **تست اتصال (Sing-box):** `فعال`
@@ -78,19 +78,18 @@ A fast, automated, and lightweight **V2Ray / Sing-box / Clash** config collector
 | پروتکل | تعداد | لینک ساده | لینک Base64 |
 | :--- | :---: | :--- | :--- |
 | `vless` | 7 | [txt](sub/protocols/vless.txt) | [base64](sub/protocols/vless_base64.txt) |
-| `vmess` | 1 | [txt](sub/protocols/vmess.txt) | [base64](sub/protocols/vmess_base64.txt) |
-| `trojan` | 2 | [txt](sub/protocols/trojan.txt) | [base64](sub/protocols/trojan_base64.txt) |
+| `vmess` | 2 | [txt](sub/protocols/vmess.txt) | [base64](sub/protocols/vmess_base64.txt) |
+| `trojan` | 1 | [txt](sub/protocols/trojan.txt) | [base64](sub/protocols/trojan_base64.txt) |
 | `reality` | 4 | [txt](sub/protocols/reality.txt) | [base64](sub/protocols/reality_base64.txt) |
 
 | کشور | تعداد | لینک ساده | لینک Base64 |
 | :--- | :---: | :--- | :--- |
+| 🇩🇪 Germany (`DE`) | 2 | [txt](sub/countries/DE.txt) | [base64](sub/countries/DE_base64.txt) |
 | 🇺🇸 United States (`US`) | 2 | [txt](sub/countries/US.txt) | [base64](sub/countries/US_base64.txt) |
+| 🇧🇪 Belgium (`BE`) | 1 | [txt](sub/countries/BE.txt) | [base64](sub/countries/BE_base64.txt) |
 | 🇨🇦 Canada (`CA`) | 1 | [txt](sub/countries/CA.txt) | [base64](sub/countries/CA_base64.txt) |
-| 🇩🇪 Germany (`DE`) | 1 | [txt](sub/countries/DE.txt) | [base64](sub/countries/DE_base64.txt) |
 | 🇩🇰 Denmark (`DK`) | 1 | [txt](sub/countries/DK.txt) | [base64](sub/countries/DK_base64.txt) |
-| 🇫🇮 Finland (`FI`) | 1 | [txt](sub/countries/FI.txt) | [base64](sub/countries/FI_base64.txt) |
 | 🇯🇵 Japan (`JP`) | 1 | [txt](sub/countries/JP.txt) | [base64](sub/countries/JP_base64.txt) |
-| 🇳🇱 Netherlands (`NL`) | 1 | [txt](sub/countries/NL.txt) | [base64](sub/countries/NL_base64.txt) |
 | 🇸🇪 Sweden (`SE`) | 1 | [txt](sub/countries/SE.txt) | [base64](sub/countries/SE_base64.txt) |
 | 🇸🇬 Singapore (`SG`) | 1 | [txt](sub/countries/SG.txt) | [base64](sub/countries/SG_base64.txt) |
 

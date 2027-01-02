@@ -1,2 +1,1 @@
-trojan://ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f@www.wto.org:8443?security=tls&sni=jiangjc.pages.dev&type=ws&path=/&Host=jiangjc.pages.dev#%F0%9F%87%BA%F0%9F%87%B8%20US%20%7C%20828ms%20%7C%20603KB%2Fs%20%7C%20Gemini%20%7C%20lanthanum
-trojan://790c6741-ea40-4af2-99e5-8eaf193d8acc@159.69.25.32:2053?security=tls&sni=wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id&type=ws&path=/tr/xgIpW572ghv1vWk0aW9?ed=2560&Host=wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id#%F0%9F%87%A9%F0%9F%87%AA%20DE%20%7C%201069ms%20%7C%20127KB%2Fs%20%7C%20Gemini%20%7C%20lanthanum
+trojan://dc59711e-f5c9-4c4f-a5e7-502a0c785561@216.167.38.175:443?security=tls&sni=216-167-38-175.sslip.io#%F0%9F%87%BA%F0%9F%87%B8%20US%20%7C%201277ms%20%7C%2019KB%2Fs%20%7C%20Gemini%20%7C%20lanthanum
